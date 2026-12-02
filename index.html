@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Świąteczne Radyjko – świąteczne radio online, kolędy i stacje z całego świata</title>
+<meta name="description" content="Świąteczne Radyjko: darmowe radio internetowe ze świątecznymi stacjami i kolędami z Polski i 34 krajów. Globus stacji, wyszukiwarka „gdzie teraz leci”, Auto-DJ, kalendarz adwentowy, choinka i tryb kominka.">
+<meta name="keywords" content="świąteczne radyjko, swiateczne radyjko, świąteczne radio, radio świąteczne online, kolędy online, radio z kolędami, RMF Święta, Radio ZET na Święta, christmas radio">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b2a22">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Świąteczne Radyjko">
+<meta property="og:title" content="Świąteczne Radyjko – świąteczne radio online">
+<meta property="og:description" content="Świąteczne stacje i kolędy z Polski i całego świata na jednym globusie. Do tego kalendarz adwentowy, choinka i tryb kominka.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Świąteczne Radyjko","alternateName":["Swiateczne Radyjko","Świąteczne radio online"],"applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"pl","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"description":"Darmowe radio internetowe ze świątecznymi stacjami i kolędami z Polski i całego świata."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ciepłe, wieczorne, świąteczne
+   IDEA: stare radio lampowe stojące przy choince w zimową noc
+   PICTURE: odbiornik z podświetloną skalą, migającym korektorem i padającym śniegiem
+   COLOUR and TYPE: głęboka zieleń nocy, czerwień bombki, złoto lampek; Mountains of Christmas + Nunito
+   LAYOUT: radio na górze, pod nim zakładki i siatka stacji */
+:root{--bg:#0b2a22;--bg2:#103a2f;--card:#14463a;--ink:#f4f1e8;--mute:#b9cfc4;--red:#d7263d;--gold:#f6c453;--line:#1f5a4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b5a48 0,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 60px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px;margin-bottom:22px}
+h1{font:700 clamp(36px,6vw,58px)/1.05 "Mountains of Christmas",cursive;margin:0;color:var(--gold);text-shadow:0 2px 0 #0006}
+.count{font-weight:800;color:var(--mute)}.count b{color:var(--ink);font-size:20px}
+/* radio */
+.radio{background:linear-gradient(#7a3a1e,#5a2810);border-radius:28px;padding:18px;box-shadow:0 20px 50px #0008,inset 0 2px 0 #fff3;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+.dial{background:linear-gradient(#2b2416,#18130b);border-radius:18px;padding:18px 20px;border:3px solid #c9a35a;box-shadow:inset 0 0 30px #f6c45333;display:flex;gap:16px;align-items:center}
+.logo{flex:none;width:84px;height:84px;border-radius:16px;background:#0004;display:grid;place-items:center;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.meta{flex:1}
+.st-name{font-weight:800;font-size:clamp(19px,2.6vw,24px);line-height:1.2;color:#ffe7a8}
+.st-sub{color:#d9c79b;font-size:14px}
+.status{margin-top:6px;font-size:14px;color:var(--gold);display:flex;align-items:center;gap:8px}
+.now{margin-top:4px;font-size:15px;color:#fff;min-height:1.5em}
+.eq{display:flex;gap:3px;height:22px;align-items:end}
+.eq i{width:4px;background:var(--gold);height:4px;border-radius:2px}
+.playing .eq i{animation:eq 0.9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}.eq i:nth-child(4){animation-delay:-.15s!important}
+@keyframes eq{0%,100%{height:4px}50%{height:22px}}
+.ctrl{background:#0003;border-radius:18px;padding:14px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.btns{display:flex;align-items:center;justify-content:center;gap:14px}
+button{font:inherit;cursor:pointer;color:inherit}
+.round{width:52px;height:52px;border-radius:50%;border:0;background:#f4f1e822;display:grid;place-items:center}
+.round svg{width:24px;height:24px;fill:currentColor}
+.big{width:76px;height:76px;background:var(--red);box-shadow:0 6px 0 #8e1527,0 10px 20px #0006}
+.big svg{width:34px;height:34px}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 #8e1527}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.vol{display:flex;align-items:center;gap:10px}
+.vol svg{width:22px;fill:#ffe7a8;flex:none}
+input[type=range]{flex:1;accent-color:var(--gold);height:30px}
+/* lista */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 14px}
+.tabs{display:flex;gap:6px;background:#0003;padding:5px;border-radius:999px}
+.tab{border:0;background:none;padding:10px 18px;border-radius:999px;font-weight:800;color:var(--mute);min-height:44px}
+.tab[aria-selected=true]{background:var(--red);color:#fff}
+.search{flex:1;min-width:180px;font:inherit;font-size:16px;padding:11px 16px;border-radius:999px;border:2px solid var(--line);background:#0003;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid transparent;border-radius:16px;padding:10px 10px 10px 12px;text-align:left;width:100%}
+.card:hover{border-color:var(--line)}
+.card.on{border-color:var(--gold);background:#1c5546}
+.card .ic{flex:none;width:46px;height:46px;border-radius:10px;background:#0003;display:grid;place-items:center;overflow:hidden}
+.card .ic img{width:100%;height:100%;object-fit:cover}
+.card .t{flex:1}
+.card .n{font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.card .s{font-size:13px;color:var(--mute)}
+.fav{flex:none;width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:#ffffff55}
+.fav svg{width:22px;fill:currentColor}.fav.y{color:var(--red)}
+.msg{color:var(--mute);padding:30px 0;text-align:center}
+.flake{width:26px;fill:#ffffffaa}
+footer{margin-top:30px;font-size:13px;color:var(--mute)}
+footer a{color:var(--gold)}
+.adtag{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:5px 14px;border-radius:999px;font-size:14px;font-weight:800;background:#ffffff22;color:#fff}
+.adtag[hidden]{display:none}
+.adtag i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.adtag.ad{background:var(--red)}.adtag.ad i{animation:pulse 1s ease-in-out infinite}
+.adtag.maybe{background:var(--gold);color:#2b2416}
+.adtag.adend{background:#2e9e7c}
+.adtag.music{background:#ffffff22;color:#cfe8dc}
+@keyframes pulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.adtag.ad i{animation:none}}
+.warn{background:var(--gold);color:#2b2416;border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:15px}
+.warn[hidden]{display:none}
+[hidden]{display:none!important}
+.alt{margin-top:8px;font-size:14px;color:#ffe7a8;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.go.sm{padding:5px 12px;min-height:36px;font-size:14px}
+/* widok, filtry, mapa */
+.viewbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 0}
+.seg{display:flex;gap:4px;background:#0003;padding:5px;border-radius:999px}
+.segb{border:0;background:none;padding:10px 18px;border-radius:999px;font-weight:800;color:var(--mute);min-height:44px}
+.segb[aria-pressed=true]{background:var(--red);color:#fff}
+.spin{border:2px solid var(--gold);background:none;color:var(--gold);font-weight:800;border-radius:999px;padding:0 18px;min-height:44px}
+.spin:hover{background:var(--gold);color:#2b2416}
+.viewbar+.bar{margin-top:14px}
+.filters{background:#0003;border:2px solid var(--line);border-radius:18px;padding:4px 16px}
+.filters summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.filters summary::-webkit-details-marker{display:none}
+.filters summary::before{content:"▸";color:var(--gold);transition:transform .15s}
+.filters[open] summary::before{transform:rotate(90deg)}
+.fbadge{background:var(--red);color:#fff;border-radius:999px;font-size:13px;padding:1px 9px}
+.fg{margin:6px 0 12px}.fl{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:6px}
+.fc{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{border:2px solid var(--line);background:none;border-radius:999px;padding:7px 13px;font-weight:700;min-height:40px;color:var(--ink)}
+.fchip i{font-style:normal;font-size:12px;color:var(--mute);margin-left:5px}
+.fchip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2b2416}
+.fchip[aria-pressed=true] i{color:#2b2416}
+.fchip:disabled{opacity:.35;cursor:not-allowed}
+.fstat{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:12px 2px 14px;color:var(--mute);font-weight:700;min-height:28px}
+.linkb{border:0;background:none;color:var(--gold);font-weight:800;text-decoration:underline;min-height:36px;padding:0 4px}
+.mapwrap{position:relative}
+#map{height:clamp(380px,66vh,680px);border-radius:20px;border:2px solid var(--line);background:radial-gradient(ellipse at 50% 45%,#12324a 0,#071321 60%,#04080f 100%);overflow:hidden;position:relative}
+.mapmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:#0b2a22cc;border-radius:20px;color:var(--mute)}
+.mapnote{font-size:13px;color:var(--mute);margin:8px 4px 0}
+.pp{min-width:0}
+.pph{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;color:#ffe7a8}
+.pph img{border-radius:3px;box-shadow:0 0 0 1px #fff3}
+.ppt{color:var(--mute);margin:4px 0 6px}.ppt b{color:var(--ink);font-variant-numeric:tabular-nums}
+.ppf{margin:0 0 8px;color:#e6efe9}
+.ppl{list-style:none;margin:0;padding:0;max-height:190px;overflow:auto;display:grid;gap:6px}
+.ppl li{display:flex;align-items:center;gap:8px;justify-content:space-between;background:#0003;border-radius:10px;padding:6px 8px}
+.ppl li.on{outline:2px solid var(--gold)}
+.ppl li span{flex:1;font-weight:800;overflow-wrap:anywhere}.ppl small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gold);color:#2b2416;font-weight:800;padding:10px 18px;border-radius:999px;z-index:9999;box-shadow:0 8px 24px #0008;max-width:90vw;text-align:center}
+
+/* nagłówek: liczniki */
+.hdr{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.count b{font-variant-numeric:tabular-nums}
+.pbtn{border:2px solid var(--line);background:#0003;color:var(--ink);font-weight:800;border-radius:999px;padding:0 14px;min-height:40px;font-size:14px}
+.pbtn[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.ptimer{margin:-8px 0 20px;background:linear-gradient(#2b2416,#18130b);border:3px solid #c9a35a;border-radius:20px;padding:14px 18px;text-align:center;box-shadow:inset 0 0 30px #f6c45333}
+.ptl{color:#d9c79b;font-weight:700;font-size:14px}
+.ptd{display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:2px 6px;font-weight:800;font-size:clamp(30px,7vw,64px);line-height:1;color:#ffe7a8;font-variant-numeric:tabular-nums;margin:8px 0 4px}
+.ptd span{display:flex;flex-direction:column;align-items:center}
+.ptd small{font-size:12px;font-weight:700;color:#d9c79b;margin-top:4px}
+.ptd i{font-style:normal;color:#c9a35a}
+.ptd .ms{color:var(--gold);min-width:2.2ch}
+.ptn{font-size:12px;color:#b9a77d}
+/* przyciski pod głośnością */
+.xbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.xb{border:2px solid #f6c45380;background:#0003;color:#ffe7a8;font-weight:800;border-radius:999px;padding:0 14px;min-height:44px;font-size:14px}
+.xb:hover{border-color:var(--gold)}
+/* choinka i kalendarz */
+.xmas{margin-top:22px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.treebox{background:radial-gradient(circle at 50% 75%,#1d5c49,#0d2d24 72%);border-radius:22px;border:2px solid var(--line);padding:12px 12px 10px;text-align:center}
+#tree{width:100%;max-width:320px;height:auto;display:block;margin:0 auto;overflow:visible}
+.treecap{font-size:13px;color:var(--mute);min-height:2.6em;display:grid;place-items:center}
+.tstar{filter:drop-shadow(0 0 3px #f6c453aa)}
+.tglow{transform-box:fill-box;transform-origin:center;animation:sglow 2.6s ease-in-out infinite}
+@keyframes sglow{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+.bb.new{animation:drop .9s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drop{from{transform:translateY(-40px) scale(.2);opacity:0}}
+.advent{background:#0003;border:2px solid var(--line);border-radius:22px;padding:clamp(14px,2.5vw,22px)}
+.advent h2{font:700 clamp(26px,4vw,34px)/1.1 "Mountains of Christmas",cursive;color:var(--gold);margin:0 0 6px}
+.amsg{margin:0 0 12px;color:var(--mute);font-size:14px}
+.agrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.door{aspect-ratio:1;min-height:44px;border-radius:12px;border:2px solid #8e1527;background:linear-gradient(135deg,#d7263d,#a51d31);color:#fff;font-weight:800;font-size:clamp(16px,2.2vw,22px);display:grid;place-items:center;position:relative;box-shadow:inset 0 -3px 0 #0003}
+.door:hover{filter:brightness(1.12)}
+.door.locked{background:#ffffff0d;border-color:var(--line);color:#ffffff59;box-shadow:none}
+.door.open{background:#0004;border-color:var(--gold);color:var(--gold);box-shadow:none}
+.door.open::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);position:absolute;bottom:5px;right:5px;box-shadow:inset -2px -2px 0 #0003}
+.door.today{box-shadow:0 0 0 3px var(--gold);animation:dglow 1.6s ease-in-out infinite}
+@keyframes dglow{50%{box-shadow:0 0 0 3px var(--gold),0 0 18px var(--gold)}}
+.door.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.aout{margin-top:12px;background:var(--card);border-radius:14px;padding:12px 14px}
+.aout b{color:#ffe7a8}.ahit{margin-top:6px}.ahs{font-weight:800;font-size:17px;margin:4px 0}
+.aout .row,.note .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+/* wyszukiwarka: akcje, auto-DJ, czekanie */
+.npact{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.npact:empty{display:none}
+.go:disabled{opacity:.6;cursor:default}
+.go.on{background:var(--gold);color:#2b2416}
+.djbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:#f6c4531f;border:2px solid var(--gold);border-radius:14px;padding:8px 12px;margin:6px 0;font-weight:700}
+.watch{margin:8px 0}.wl{font-size:13px;color:var(--mute);font-weight:700;margin-bottom:6px}
+.wchip{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:2px 2px 2px 12px;font-weight:700}
+.wchip button{border:0;background:none;color:var(--mute);width:36px;height:36px;border-radius:50%}
+.wchip button:hover{color:#fff;background:#ffffff1a}
+.notes{position:fixed;right:14px;bottom:14px;z-index:9998;display:grid;gap:8px;width:min(360px,calc(100vw - 28px))}
+.note{background:#103a2f;border:2px solid var(--gold);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #000a;animation:nin .35s ease-out}
+.note .nt{font-weight:800;color:#ffe7a8}.note small{color:var(--mute)}
+@keyframes nin{from{transform:translateY(20px);opacity:0}}
+/* globus */
+.gsv{width:100%;height:100%;display:block;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.gsv:active{cursor:grabbing}
+.g-sph{fill:url(#gOcean)}
+#map.flat .g-sph{fill:url(#gOceanF)}
+#map.flat .g-shade{fill:url(#gVig)}
+.g-ctry{filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.5))}
+#map.flat .g-grat{stroke-opacity:.18}
+.g-grat{fill:none;stroke:#9fe3ff;stroke-opacity:.13;stroke-width:.6;vector-effect:non-scaling-stroke}
+.g-c{fill:url(#gLand);stroke:#0b2a22;stroke-width:.5;vector-effect:non-scaling-stroke}
+.g-c.has{fill:url(#gHas);stroke:#ffe7a8;stroke-width:.8}
+.g-shade{fill:url(#gShade);pointer-events:none}
+.g-glow{fill:url(#gGlow);pointer-events:none}
+.gm{cursor:pointer;outline:none}
+.gm .gb{stroke:#0007;stroke-width:1}
+.gm text{font:800 10px Nunito,system-ui,sans-serif;fill:#fff;pointer-events:none;paint-order:stroke;stroke:#0008;stroke-width:2px}
+.gm .gp{fill:none;stroke:#f6c453;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+.gm.on .gp{animation:gp 1.4s ease-out infinite}
+@keyframes gp{from{transform:scale(.9);opacity:1}to{transform:scale(2.6);opacity:0}}
+.gm:hover .gb,.gm:focus-visible .gb,.gm.sel .gb{stroke:#fff;stroke-width:2.5}
+.gm .gb{transform-box:fill-box;transform-origin:center;transition:transform .12s}
+.gm.roul .gb{transform:scale(1.45);stroke:#fff;stroke-width:3;filter:drop-shadow(0 0 6px #ffe7a0)}
+.gm.roul .gp{opacity:1;transform:scale(1.9)}
+.gm.win .gp{animation:gp .7s ease-out infinite}
+.spin:disabled{opacity:.6;cursor:progress}
+.gctl{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.gbtn{min-width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:#103a2fe6;color:var(--ink);font-weight:800;font-size:20px;padding:0 10px}
+.gbtn:hover{border-color:var(--gold)}
+.gbtn.gm2{font-size:14px}
+.gpop{position:absolute;left:10px;bottom:10px;width:min(340px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;background:#103a2ff5;border:2px solid var(--gold);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.4;box-shadow:0 10px 30px #000a}
+.gx{float:right;border:0;background:none;color:#ffe7a8;font-size:22px;width:40px;height:40px;margin:-8px -8px 0 0;border-radius:50%}
+.gx:hover{background:#ffffff1a}
+@media(max-width:600px){.gpop{max-height:52%;font-size:13px;padding:10px 12px}.ppf{font-size:13px}.gctl{top:8px;right:8px}}
+/* tryb kominka */
+body.noscroll{overflow:hidden}
+.fire{position:fixed;inset:0;z-index:10000;background:#000;color:#fff}
+.fire canvas,.fire video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fire video{object-fit:cover}
+.fshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.35) 32%,rgba(0,0,0,0) 58%)}
+.fire.snowmode .fshade{background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 45%)}
+.ffb{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 85% 55% at 50% 108%,#ff7a1f66,#3a120500 72%),radial-gradient(ellipse at 50% 40%,#1a0b06,#060202 75%)}
+.fglow{position:absolute;left:50%;bottom:-25vmin;width:110vmin;height:70vmin;margin-left:-55vmin;border-radius:50%;background:radial-gradient(#ff9a3a88,#ff5a1a33 45%,transparent 70%);filter:blur(20px);animation:fglow 2.3s ease-in-out infinite alternate}
+@keyframes fglow{to{opacity:.7;transform:scale(1.06)}}
+.fl{position:absolute;bottom:-4vmin;left:50%;width:var(--w);height:var(--h);margin-left:calc(var(--w)/-2 + var(--x));border-radius:50% 50% 42% 42%/62% 62% 38% 38%;background:radial-gradient(ellipse 50% 60% at 50% 80%,#fff3c0 0%,#ffcf4a 22%,#ff8a1e 46%,#e2361c 66%,transparent 74%);filter:blur(14px);mix-blend-mode:screen;transform-origin:50% 100%;animation:flick var(--d) ease-in-out infinite alternate;opacity:.9}
+.fl.c{background:radial-gradient(ellipse 50% 60% at 50% 82%,#fffbe6 0%,#ffe37a 30%,#ff9d2a 58%,transparent 72%);filter:blur(9px)}
+.fbed{position:absolute;left:50%;bottom:-3vmin;width:70vmin;height:12vmin;margin-left:-35vmin;border-radius:50%;background:radial-gradient(#ffb04a,#c3381588 55%,transparent 72%);filter:blur(8px);mix-blend-mode:screen}
+@keyframes flick{0%{transform:scaleY(.86) scaleX(1.06) skewX(-4deg)}45%{transform:scaleY(1.08) scaleX(.93) skewX(3deg)}100%{transform:scaleY(.95) scaleX(1.02) skewX(-1deg)}}
+.ffhint{position:absolute;left:0;right:0;bottom:max(12px,2vh);text-align:center;font-size:clamp(12px,1.4vw,15px);color:#ffffffb3;padding:0 16px;text-shadow:0 1px 6px #000}
+@media(prefers-reduced-motion:reduce){.fl,.fglow{animation:none}}
+.fui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:max(3vh,16px) 5vw;text-align:center;pointer-events:none}
+.fui>*{pointer-events:auto}
+.fclock{font-weight:800;font-size:clamp(46px,11vw,150px);line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;text-shadow:0 4px 30px #000c;margin-top:2vh}
+.fname{font:700 clamp(30px,5.5vw,78px)/1.05 "Mountains of Christmas",cursive;color:#ffe7a8;margin-top:1.5vh;text-shadow:0 3px 20px #000c;max-width:92vw;overflow-wrap:anywhere}
+.fnow{font-size:clamp(16px,2.2vw,28px);color:#f4f1e8;margin-top:1vh;text-shadow:0 2px 12px #000c;max-width:90vw}
+.fbtns{margin-top:3vh;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center;transition:opacity .4s}
+.fmode{border:2px solid #fff6;background:#0006;color:#fff;font-weight:800;border-radius:999px;padding:0 20px;min-height:52px;font-size:16px}
+.fx{position:absolute;top:max(14px,2vh);right:max(14px,2vw);width:52px;height:52px;border-radius:50%;border:2px solid #fff6;background:#0006;color:#fff;font-size:22px;transition:opacity .4s}
+.fire.idle{cursor:none}
+.fire.idle .fbtns,.fire.idle .fx{opacity:0;pointer-events:none}
+@media(max-width:700px){#tree{max-width:230px}.xmas{grid-template-columns:1fr}.agrid{grid-template-columns:repeat(4,minmax(0,1fr))}.hdr{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.door.today,.gm.on .gp,.bb.new,.tglow{animation:none}}
+
+/* gdzie teraz leci */
+.np{margin-top:26px;background:linear-gradient(#0004,#0002);border:2px solid var(--line);border-radius:22px;padding:clamp(14px,2.5vw,24px)}
+.np h2{font:700 clamp(26px,4vw,36px)/1.1 "Mountains of Christmas",cursive;color:var(--gold);margin:0 0 12px}
+.npbox{display:flex;gap:8px}
+.npbox input{flex:1;font:inherit;font-size:17px;padding:13px 18px;border-radius:999px;border:2px solid var(--line);background:#0005;color:var(--ink)}
+.npb{border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:800;padding:0 22px;min-height:48px;box-shadow:0 4px 0 #8e1527}
+.npinfo{font-size:14px;color:var(--mute);margin:10px 2px 6px;min-height:1.4em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip2{border:2px solid var(--line);background:none;border-radius:999px;padding:8px 14px;font-weight:700;color:var(--ink);min-height:44px}
+.chip2:hover{border-color:var(--gold)}
+.hit{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 12px;margin-top:8px}
+.hi{flex:1}.hs{font-size:13px;color:var(--mute);font-weight:800}.ht{font-weight:700;overflow-wrap:anywhere}
+.chip{flex:none;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:#ffffff1a;white-space:nowrap}
+.chip.now{background:var(--red);color:#fff}.chip.next{background:var(--gold);color:#2b2416}
+.go{flex:none;font:inherit;font-weight:800;border:2px solid var(--gold);background:none;color:var(--gold);border-radius:999px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.go:hover{background:var(--gold);color:#2b2416}
+@media(max-width:700px){.hit{flex-wrap:wrap}.hi{flex-basis:100%}.npb{padding:0 16px}}
+@media(max-width:700px){.radio{grid-template-columns:1fr}.logo{width:64px;height:64px}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.playing .eq i{animation:none;height:14px}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap">
+  <header>
+    <h1>Świąteczne Radyjko</h1>
+    <div class="hdr"><div class="count" id="count"></div><button type="button" class="pbtn" id="precise" aria-pressed="false" aria-controls="ptimer">⏱ Dokładny licznik</button></div>
+  </header>
+  <div class="ptimer" id="ptimer" hidden>
+    <div class="ptl">Do Wigilii (24 grudnia, 00:00) zostało dokładnie:</div>
+    <div class="ptd" id="ptD"></div>
+    <div class="ptn">Liczone według zegara Twojego komputera, co do milisekundy.</div>
+  </div>
+
+  <div class="warn" id="warn" hidden><b>Dźwięk tu nie zadziała.</b> Ta strona jest otwarta w podglądzie, który blokuje radio. Zapisz plik na komputerze i otwórz go w Chrome, Edge albo Firefoxie (prawy przycisk na pliku, „Otwórz za pomocą”).</div>
+
+  <section class="radio" id="radio">
+    <div class="dial">
+      <div class="logo" id="logo"></div>
+      <div class="meta">
+        <div class="st-name" id="stName">Wybierz stację</div>
+        <div class="st-sub" id="stSub">Kliknij którąś stację poniżej</div>
+        <div class="status"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="status">Cisza przed świętami</span></div>
+        <div class="now" id="now"></div>
+        <div class="adtag" id="adTag" hidden></div>
+        <div class="alt" id="alt" hidden></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <div class="btns">
+        <button class="round" id="prev" aria-label="Poprzednia stacja"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 18V6z"/></svg></button>
+        <button class="round big" id="play" aria-label="Graj / pauza"><svg viewBox="0 0 24 24" id="playIc"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="round" id="next" aria-label="Następna stacja"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+      </div>
+      <label class="vol"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7" aria-label="Głośność"></label>
+      <div class="xbtns"><button type="button" class="xb" id="shareBtn">🔗 Udostępnij</button><button type="button" class="xb" id="fireBtn">🔥 Tryb kominka</button></div>
+    </div>
+  </section>
+
+  <section class="xmas">
+    <div class="treebox"><svg id="tree" viewBox="0 0 240 280" role="img" aria-label="Choinka z lampkami i bombkami z kalendarza adwentowego"></svg><div class="treecap" id="treeCap">Włącz radio, a lampki zatańczą</div></div>
+    <div class="advent"><h2>Kalendarz adwentowy</h2><p class="amsg" id="aMsg"></p><div class="agrid" id="aGrid"></div><div class="aout" id="aOut" hidden></div></div>
+  </section>
+
+  <section class="np" aria-labelledby="npT">
+    <h2 id="npT">Gdzie teraz leci…</h2>
+    <form id="npForm" class="npbox">
+      <input id="np" type="search" placeholder="Wpisz utwór lub wykonawcę, np. Last Christmas" autocomplete="off" aria-label="Szukaj utworu lub wykonawcy">
+      <button class="npb" type="submit">Szukaj</button>
+    </form>
+    <div class="npinfo" id="npInfo" aria-live="polite"></div>
+    <div class="npact" id="npAct"></div>
+    <div class="djbar" id="djBar" hidden><span id="djTxt"></span><button type="button" class="linkb" id="djStop">Zatrzymaj Auto-DJ</button></div>
+    <div class="watch" id="watchBox" hidden></div>
+    <div id="npOut"></div>
+  </section>
+
+  <div class="viewbar">
+    <div class="seg" role="group" aria-label="Widok stacji">
+      <button type="button" class="segb" data-v="list" aria-pressed="true">☰ Lista</button>
+      <button type="button" class="segb" data-v="map" aria-pressed="false">🌍 Globus</button>
+    </div>
+    <button type="button" class="spin" id="spin">🎲 Zakręć globusem</button>
+  </div>
+
+  <div class="bar">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="pl" aria-selected="true">Święta PL</button>
+      <button class="tab" role="tab" data-t="world" aria-selected="false">Święta świat</button>
+      <button class="tab" role="tab" data-t="big" aria-selected="false">Duże stacje</button>
+      <button class="tab" role="tab" data-t="fav" aria-selected="false">Ulubione</button>
+    </div>
+    <input class="search" id="q" type="search" placeholder="Szukaj stacji lub kraju…" aria-label="Szukaj stacji lub kraju">
+  </div>
+
+  <details class="filters" id="filters">
+    <summary>Filtry <span class="fbadge" id="fBadge" hidden></span></summary>
+    <div class="fg"><div class="fl">Gatunek</div><div class="fc" id="fGenre"></div></div>
+    <div class="fg"><div class="fl">Kontynent</div><div class="fc" id="fCont"></div></div>
+    <div class="fg"><div class="fl">Język</div><div class="fc" id="fLang"></div></div>
+  </details>
+  <div class="fstat"><span id="found" aria-live="polite"></span><button type="button" class="linkb" id="fClear" hidden>Wyczyść filtry</button></div>
+
+  <div class="grid" id="grid"></div>
+  <div class="msg" id="msg">Ładuję świąteczne stacje…</div>
+
+  <section id="mapView" hidden aria-label="Mapa stacji">
+    <div class="mapwrap">
+      <div id="map"></div>
+      <div class="gctl"><button type="button" class="gbtn gm2" id="gMode">🗺 Płaska mapa</button><button type="button" class="gbtn" id="gIn" aria-label="Przybliż">+</button><button type="button" class="gbtn" id="gOut" aria-label="Oddal">−</button><button type="button" class="gbtn" id="gReset" aria-label="Pokaż całą Ziemię">⟲</button></div>
+      <div class="gpop" id="gpop" hidden></div>
+      <div class="mapmsg" id="mapMsg" hidden></div>
+    </div>
+    <div class="mapnote">Obracaj Ziemię, przeciągając ją myszką albo palcem. Przybliżasz kółkiem myszy, dwoma palcami albo przyciskiem +. Kliknij bombkę, żeby zobaczyć stacje z danego kraju. Na złoto podświetlone są kraje, które mają stacje.</div>
+  </section>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <footer>Powiadomienia i Auto-DJ działają, dopóki ta strona jest otwarta (może być w tle). Globus: d3.js i dane granic z world.geo.json. Flagi: flagcdn.com.<br><b>Ważne:</b> pobierz plik i otwórz go w Chrome, Edge albo Firefoxie (dwuklik). W podglądzie pliku w aplikacji Claude radio nie zagra, bo podgląd blokuje internet.<br>Spacja = graj/pauza, strzałki ← → = zmiana stacji. Stacje pochodzą z <a href="https://www.radio-browser.info" target="_blank" rel="noopener">radio-browser.info</a> i <a href="https://somafm.com" target="_blank" rel="noopener">SomaFM</a>, więc lista sama się aktualizuje.</footer>
+</div>
+<div class="notes" id="notes" aria-live="polite"></div>
+<div class="fire" id="fire" hidden role="dialog" aria-label="Tryb kominka">
+  <div class="ffb" id="ffb" hidden><div class="fglow"></div><i class="fl" style="--w:30vmin;--h:58vmin;--x:0vmin;--d:1.1s"></i><i class="fl" style="--w:24vmin;--h:46vmin;--x:-14vmin;--d:1.4s;animation-delay:-.4s"></i><i class="fl" style="--w:24vmin;--h:48vmin;--x:14vmin;--d:1.25s;animation-delay:-.8s"></i><i class="fl" style="--w:18vmin;--h:36vmin;--x:-25vmin;--d:.95s;animation-delay:-.2s"></i><i class="fl" style="--w:18vmin;--h:38vmin;--x:25vmin;--d:1.05s;animation-delay:-.6s"></i><i class="fl c" style="--w:14vmin;--h:40vmin;--x:-4vmin;--d:.8s;animation-delay:-.3s"></i><i class="fl c" style="--w:12vmin;--h:34vmin;--x:6vmin;--d:.9s;animation-delay:-.7s"></i><div class="fbed"></div></div>
+  <video id="fireVid" data-src="kominek.mp4" autoplay muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" hidden></video>
+  <canvas id="fireCv"></canvas>
+  <div class="fshade"></div>
+  <div class="ffhint" id="ffHint" hidden>Połóż plik kominek.mp4 obok radyjka, żeby zobaczyć prawdziwy kominek</div>
+  <div class="fui">
+    <button type="button" class="fx" id="fireX" aria-label="Zamknij tryb kominka">✕</button>
+    <div class="fclock" id="fClock"></div>
+    <div class="fname" id="fName"></div>
+    <div class="fnow" id="fNow"></div>
+    <div class="fbtns"><button type="button" class="round big" id="fPlay" aria-label="Graj / pauza"><svg viewBox="0 0 24 24" id="fPlayIc"><path d="M8 5v14l11-7z"/></svg></button><button type="button" class="fmode" id="fMode">❄ Pokaż śnieg</button></div>
+  </div>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MEM={};const store={get(k,d){if(k in MEM)return JSON.parse(MEM[k]);try{const v=localStorage.getItem('xmasradio_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){MEM[k]=JSON.stringify(v);try{localStorage.setItem('xmasradio_'+k,MEM[k])}catch(e){}}};
+const FLAKE='<svg class="flake" viewBox="0 0 24 24"><path d="M11 2h2v4.2l2.3-2.3 1.4 1.4L13 9v2h2l3.7-3.7 1.4 1.4L17.8 11H22v2h-4.2l2.3 2.3-1.4 1.4L15 13h-2v2l3.7 3.7-1.4 1.4-2.3-2.3V22h-2v-4.2l-2.3 2.3-1.4-1.4L11 15v-2H9l-3.7 3.7-1.4-1.4L6.2 13H2v-2h4.2L3.9 8.7l1.4-1.4L9 11h2V9L7.3 5.3l1.4-1.4L11 6.2z"/></svg>';
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.3 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.7 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+const PLAY='<path d="M8 5v14l11-7z"/>',PAUSE='<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+
+/* ===== słowniki: gatunki, języki, kontynenty ===== */
+const GEN={k:'Kolędy tradycyjne',p:'Pop świąteczny',j:'Jazz / swing',c:'Chóry i muzyka klasyczna',i:'Instrumentalne / spokojne',d:'Dla dzieci'};
+const LANGS={pl:'polski',en:'angielski',de:'niemiecki',es:'hiszpański',fr:'francuski',other:'inne'};
+const CONTS=['Europa','Ameryka Północna','Ameryka Południowa','Azja','Afryka','Oceania'];
+/* kraje: [nazwa, kontynent, lat, lng, strefa czasowa, ISO3 (podświetlenie na mapie), miasto do zegara, ciekawostka] */
+const C={
+ PL:['Polska','Europa',52.0,19.4,'Europe/Warsaw','POL','Warszawa','W Wigilię wolne miejsce przy stole czeka na niespodziewanego gościa, a kolację zaczyna się, gdy na niebie pojawi się pierwsza gwiazdka.'],
+ US:['USA','Ameryka Północna',39.8,-98.6,'America/New_York','USA','Waszyngton','Domy toną w lampkach, a dzieci zostawiają Mikołajowi mleko i ciasteczka. Słynna choinka przed Rockefeller Center w Nowym Jorku stoi od lat 30. XX wieku.'],
+ GB:['Wielka Brytania','Europa',54.0,-2.5,'Europe/London','GBR','Londyn','Do obiadu z indykiem strzela się papierowe „crackers”, a przy stole wszyscy zakładają papierowe korony.'],
+ DE:['Niemcy','Europa',51.2,10.4,'Europe/Berlin','DEU','Berlin','Stąd pochodzi zwyczaj choinki. W grudniu w miastach działają jarmarki z grzanym winem, a dzieci odliczają dni kalendarzami adwentowymi.'],
+ FR:['Francja','Europa',46.6,2.5,'Europe/Paris','FRA','Paryż','W noc wigilijną je się długą kolację zwaną réveillon, a na deser bûche de Noël, czyli ciasto w kształcie polana.'],
+ ES:['Hiszpania','Europa',40.2,-3.7,'Europe/Madrid','ESP','Madryt','22 grudnia cały kraj słucha losowania największej loterii roku, zwanej El Gordo. Prezenty dzieci dostają zwykle 6 stycznia od Trzech Króli.'],
+ IT:['Włochy','Europa',42.8,12.5,'Europe/Rome','ITA','Rzym','Prezenty 6 stycznia przynosi dobra czarownica Befana, która lata na miotle. Na Wigilię je się zwykle ryby.'],
+ NL:['Holandia','Europa',52.2,5.5,'Europe/Amsterdam','NLD','Amsterdam','Sinterklaasa obchodzi się 5 grudnia, a według legendy przypływa on z Hiszpanii parowcem. Dzieci stawiają buty z marchewką dla jego konia.'],
+ FI:['Finlandia','Europa',64.0,26.0,'Europe/Helsinki','FIN','Helsinki','Według Finów Joulupukki, czyli Święty Mikołaj, mieszka w Laponii. W Wigilię wiele rodzin idzie do sauny.'],
+ SE:['Szwecja','Europa',62.0,15.0,'Europe/Stockholm','SWE','Sztokholm','13 grudnia dziewczynki w białych szatach i z wiankiem ze świeczek obchodzą dzień św. Łucji. W Wigilię o 15:00 Szwedzi oglądają kreskówkę o Kaczorze Donaldzie.'],
+ NO:['Norwegia','Europa',61.0,9.0,'Europe/Oslo','NOR','Oslo','W Wigilię chowa się miotły, bo kiedyś wierzono, że w tę noc wiedźmy i złe duchy próbują je ukraść.'],
+ DK:['Dania','Europa',56.0,9.5,'Europe/Copenhagen','DNK','Kopenhaga','Na deser je się ryż na mleku z jednym ukrytym migdałem, a kto go znajdzie, dostaje drobny prezent. Potem tańczy się wokół choinki.'],
+ IE:['Irlandia','Europa',53.2,-8.0,'Europe/Dublin','IRL','Dublin','W oknach zapala się świeczkę na znak, że dla podróżnych czeka tu gościna. 26 grudnia obchodzi się dzień św. Szczepana.'],
+ AT:['Austria','Europa',47.5,14.5,'Europe/Vienna','AUT','Wiedeń','Przed Mikołajem w alpejskich miasteczkach biegną straszne postacie Krampusa. Kolędę „Cicha noc” zaśpiewano po raz pierwszy w 1818 roku w Oberndorfie.'],
+ CH:['Szwajcaria','Europa',46.8,8.2,'Europe/Zurich','CHE','Berno','Prezenty przynosi tu Christkind, czyli Dzieciątko, a w grudniu w domach pachnie pieczonymi ciasteczkami Weihnachtsguetzli.'],
+ HU:['Węgry','Europa',47.1,19.5,'Europe/Budapest','HUN','Budapeszt','Prezenty przynosi nie Mikołaj, lecz Dzieciątko Jezus (Jézuska), a Mikołaj odwiedza dzieci już 6 grudnia.'],
+ CZ:['Czechy','Europa',49.8,15.5,'Europe/Prague','CZE','Praga','W Wigilię jada się smażonego karpia, a panny rzucają butem przez ramię. Jeśli czubek wskaże drzwi, w przyszłym roku wyjdą za mąż.'],
+ PT:['Portugalia','Europa',39.6,-8.0,'Europe/Lisbon','PRT','Lizbona','Na kolację wigilijną (Consoada) je się bacalhau, czyli suszonego dorsza, a na deser słodki Bolo Rei.'],
+ BE:['Belgia','Europa',50.6,4.6,'Europe/Brussels','BEL','Bruksela','Świętego Mikołaja obchodzi się 6 grudnia, a dzieci wystawiają buty, w których rano czekają słodycze.'],
+ HR:['Chorwacja','Europa',45.2,15.5,'Europe/Zagreb','HRV','Zagrzeb','13 grudnia, w dzień św. Łucji, sieje się pszenicę w miseczce. Jeśli zazieleni się do świąt, to znak dobrobytu na cały rok.'],
+ BG:['Bułgaria','Europa',42.7,25.3,'Europe/Sofia','BGR','Sofia','Na wigilijnym stole musi stać nieparzysta liczba postnych dań. W świątecznych dniach od domu do domu chodzą kolędnicy zwani koledari.'],
+ RO:['Rumunia','Europa',45.9,25.0,'Europe/Bucharest','ROU','Bukareszt','Kolędnicy chodzą od domu do domu, a w niektórych regionach tańczą w maskach kozła albo niedźwiedzia.'],
+ GR:['Grecja','Europa',39.0,22.0,'Europe/Athens','GRC','Ateny','Zamiast choinki od wieków ozdabia się łodzie (karavaki). Wierzy się też, że w świątecznych dniach po ziemi chodzą złośliwe skrzaty, kalikancaroi.'],
+ EE:['Estonia','Europa',58.7,25.5,'Europe/Tallinn','EST','Tallinn','Tallinn twierdzi, że w 1441 roku jako pierwszy w Europie postawił publiczną choinkę na rynku. Dziś każdy grudzień zaczyna się tam jarmarkiem.'],
+ UA:['Ukraina','Europa',49.0,31.5,'Europe/Kyiv','UKR','Kijów','Na wigilijnym stole stoi dwanaście postnych potraw i kutia, a w domu ustawia się diducha, snop zboża symbolizujący przodków.'],
+ CA:['Kanada','Ameryka Północna',54.0,-100.0,'America/Toronto','CAN','Ottawa','Kanadyjska poczta ma dla Mikołaja specjalny kod pocztowy H0H 0H0, a dzieci mogą pisać do niego listy bez opłat.'],
+ MX:['Meksyk','Ameryka Północna',23.6,-102.5,'America/Mexico_City','MEX','Meksyk','Przez dziewięć wieczorów od 16 do 24 grudnia trwają posady, czyli pochody z kolędowaniem, a na koniec dzieci rozbijają piñatę.'],
+ CO:['Kolumbia','Ameryka Południowa',4.6,-74.1,'America/Bogota','COL','Bogota','7 grudnia, w Noc Świeczek (Día de las Velitas), ulice i balkony zapalają się setkami lampionów. Od 16 grudnia przez dziewięć dni odmawia się nowennę.'],
+ VE:['Wenezuela','Ameryka Południowa',7.0,-66.0,'America/Caracas','VEN','Caracas','Na stole musi być hallaca, czyli farsz w kukurydzianym cieście zawinięty w liść bananowca. Do niedawna w Caracas zamykano ulice, żeby ludzie mogli jechać na poranne msze na wrotkach.'],
+ CL:['Chile','Ameryka Południowa',-35.5,-71.5,'America/Santiago','CHL','Santiago','Święta wypadają w środku lata, więc je się na dworze, a Świętego Mikołaja nazywa się tu Viejito Pascuero.'],
+ JP:['Japonia','Azja',36.0,138.0,'Asia/Tokyo','JPN','Tokio','Wigilia to święto zakochanych, a w wielu domach tradycją stało się jedzenie KFC, które zamawia się z wyprzedzeniem.'],
+ PH:['Filipiny','Azja',12.5,122.5,'Asia/Manila','PHL','Manila','Sezon świąteczny zaczyna się już we wrześniu i trwa do stycznia, więc to chyba najdłuższe święta na świecie. Ulice zdobią kolorowe latarnie parol.'],
+ AE:['Zjednoczone Emiraty Arabskie','Azja',24.5,54.4,'Asia/Dubai','ARE','Abu Zabi','W centrach handlowych w Dubaju stoją gigantyczne choinki, choć 25 grudnia nie jest tam ustawowym dniem wolnym.'],
+ AU:['Australia','Oceania',-25.0,134.0,'Australia/Sydney','AUS','Sydney','Święta wypadają latem, więc wiele rodzin spędza je na plaży, a na stole lądują krewetki z grilla.']
+};
+const flagUrl=cc=>'https://flagcdn.com/24x18/'+String(cc).toLowerCase()+'.png';
+function localTime(tz){try{return new Intl.DateTimeFormat('pl-PL',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:tz}).format(new Date())}catch(e){return '--:--:--'}}
+/* uzupełnia kraj, kontynent i współrzędne stacji (lat/lng) na podstawie kodu kraju */
+function enrichStatic(s){
+  const c=C[s.cc];
+  if(c){s.country=c[0];s.continent=c[1];if(s.lat==null){s.lat=c[2];s.lng=c[3]}}
+  else{s.continent=s.continent||'';if(s.lat==null){s.lat=null;s.lng=null}}
+  if(!s.genre)s.genre=[];
+  return s;
+}
+function guessGenre(name,tags){
+  const t=(name+' '+tags).toLowerCase(),g=[];
+  if(/kol[eę]d|carol|noel|koledy|colind|villancic|weihnachtslied/.test(t))g.push('k');
+  if(/jazz|swing|crooner|sinatra|bossa/.test(t))g.push('j');
+  if(/classic|klasyk|klassik|choir|chor|choral|orchestra/.test(t))g.push('c');
+  if(/lounge|chill|ambient|relax|instrumental|piano|smooth|calm|sleep/.test(t))g.push('i');
+  if(/kids|children|dzieci|enfant|kinder|kerst.*kind/.test(t))g.push('d');
+  if(!g.length||/pop|hits|top|rock|dance|hit/.test(t))g.push('p');
+  return [...new Set(g)];
+}
+function guessLang(l){
+  const t=String(l||'').toLowerCase();
+  if(/pol/.test(t))return 'pl';if(/engl|american|british/.test(t))return 'en';if(/german|deutsch/.test(t))return 'de';
+  if(/span|espa|castell/.test(t))return 'es';if(/fran/.test(t))return 'fr';return t?'other':'';
+}
+
+/* SomaFM – sprawdzone kanały świąteczne bez reklam */
+const SOMA=[
+ ['christmas','Christmas Lounge','Spokojne, przytulne świąteczne granie','ij'],
+ ['jollysoul',"Jolly Ol' Soul",'Świąteczny soul i R&B','pj'],
+ ['xmasrocks','Christmas Rocks!','Świąteczne piosenki w wersji rock i indie','p'],
+ ['deptstore','Department Store Christmas','Klimat galerii handlowej w grudniu','ij'],
+ ['xmasinfrisko','Xmas in Frisko','Dziwne i zabawne świąteczne kawałki','p']
+].map(([id,n,d,g])=>enrichStatic({key:'soma:'+id,soma:id,name:'SomaFM – '+n,sub:d,cc:'US',lang:'en',genre:g.split(''),lat:37.77,lng:-122.42,
+  urls:['https://ice2.somafm.com/'+id+'-128-mp3','https://ice1.somafm.com/'+id+'-128-mp3','https://ice4.somafm.com/'+id+'-128-mp3'],
+  logo:'https://somafm.com/img3/'+id+'-400.jpg'}));
+
+/* wbudowana lista (sprawdzona 2.12.2026) – działa nawet gdy baza stacji nie odpowie.
+   Wiersz: [nazwa, adresy, logo, opis, kod kraju, gatunki (k p j c i d), język (pl en de es fr other)] */
+const RMF='https://www.rmfon.pl/assets/images/favicon/apple-touch-icon.png';
+const BAKED={
+pl:[['RMF Święta',['https://rs201-krk.rmfstream.pl/SWIETA','https://rs203-krk.rmfstream.pl/SWIETA','http://195.150.20.7/SWIETA'],RMF,'Świąteczne przeboje','PL','p','pl'],['RMF Kolędy',['https://rs102-krk.rmfstream.pl/KOLEDY','https://rs101-krk-cyfronet.rmfstream.pl/KOLEDY','http://31.192.216.7/KOLEDY'],RMF,'Kolędy','PL','k','pl'],
+ ['Radio ZET na Święta',['https://zt.cdn.eurozet.pl/ZETSWI.mp3','https://zt06.cdn.eurozet.pl/ZETSWI.mp3'],'','Świąteczne przeboje · 128 kbps','PL','p','pl'],
+ ['Chilli ZET Christmas',['https://ch03.cdn.eurozet.pl/CHISWI.mp3'],'','Spokojne święta · 128 kbps','PL','i','pl'],
+ ['moje Radio 24 Święta',['https://stream.mojeradio24.pl/xmas'],'https://mojeradio24.pl/favicon-96x96.png','Polskie i zagraniczne · 128 kbps','PL','p','pl'],
+ ['Polmax Kolędy',['https://stream.zeno.fm/vorzdeodup8uv'],'https://polmaxfm.github.io/images/logo-zima.png','Kolędy · 128 kbps','PL','k','pl'],
+ ['RMF Święta + Fakty',['https://rs201-krk.rmfstream.pl/SWIETAF','http://195.150.20.7/SWIETAF'],RMF,'Święta z wiadomościami','PL','p','pl'],['RMF Kolędy + Fakty',['https://rs102-krk.rmfstream.pl/KOLEDYF','http://31.192.216.7/KOLEDYF'],RMF,'Kolędy z wiadomościami','PL','k','pl']],
+world:[
+ ['Christmas FM Non-stop!',['https://xmas-node1.zip.wf/live.aac'],'https://zip.wf/chfm.jpg','128 kbps','FI','p','en'],
+ ['Radio Santa Claus',['https://streaming.radiostreamlive.com/radiosantaclaus_devices'],'','Z Helsinek · 128 kbps','FI','p','en'],
+ ['Sky Radio Christmas',['https://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR08.mp3','http://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR08.mp3'],'','128 kbps','NL','p','other'],
+ ['Kerstradio.nl',['https://mediacp.audiostreamen.nl:8168/stream'],'','Kerstmuziek · 192 kbps','NL','p','other'],
+ ['Smooth Christmas',['https://media-ice.musicradio.com/SmoothXmasMP3'],'','Spokojnie i smooth · 128 kbps','GB','ij','en'],
+ ['London Christmas Radio',['https://stream.zeno.fm/xkyvftapsqruv','http://stream.zeno.fm/xkyvftapsqruv'],'','128 kbps','GB','p','en'],
+ ['Nation Xmas',['https://listen-nation.sharp-stream.com/nationxmas.mp3'],'','128 kbps','GB','p','en'],
+ ['Christmas Radio (UK)',['https://edg1-iad-gold.streamguys1.com/christmasradio','http://edg1-iad-gold.streamguys1.com/christmasradio'],'','128 kbps','GB','p','en'],
+ ['181.FM Christmas Classics',['https://listen.181fm.com/181-xtraditional_128k.mp3','http://listen.181fm.com/181-xtraditional_128k.mp3'],'','Klasyki · 128 kbps','US','pj','en'],
+ ['181.FM Christmas Smooth Jazz',['https://listen.181fm.com/181-xsmooth_128k.mp3'],'','Smooth jazz · 128 kbps','US','ji','en'],
+ ['104 Christmas Hits',['https://hestia2.cdnstream.com/1077_128','http://hestia2.cdnstream.com/1077_128'],'','192 kbps','US','p','en'],
+ ['Christmas Lounge (Stupid Potato)',['https://stupidpotato.com/christmas-lounge/live'],'','Crooners · 128 kbps','US','ji','en'],
+ ['Classical Christmas FM',['https://christmasfm.cdnstream1.com/2550_128.mp3'],'','Klasyczne · 128 kbps','IE','c','en'],
+ ['Radio Regenbogen Christmas Hits',['https://stream.regenbogen.de/christmas/mp3-128/radiobrowser'],'','Hity','DE','p','de'],
+ ['Antenne Bayern Weihnachtshits',['https://mp3channels.webradio.antenne.de/weihnachts-hits','http://mp3channels.webradio.antenne.de/weihnachts-hits'],'','Hity · 128 kbps','DE','p','de'],
+ ['0N Christmas',['https://0n-christmas.radionetz.de/0n-christmas.mp3'],'','Jazzowe święta · 128 kbps','DE','j','de'],
+ ['Christmas Movie Hits',['https://0nlineradio.radioho.st/0r-christmas-movie-hits/mp3-192?ref=radiobrowser'],'','Muzyka z filmów świątecznych','DE','ic','de'],
+ ['80s80s Christmas',['https://streams.80s80s.de/christmas/mp3-192/streams.80s80s.de/','http://streams.80s80s.de/christmas/mp3-192/streams.80s80s.de/'],'','Święta w stylu lat 80','DE','p','de'],
+ ['The Christmas Channel (rautemusik)',['https://christmas-high.rautemusik.fm/?ref=radiobrowser'],'','192 kbps','DE','p','de'],
+ ['Arabella Christmas',['https://edge01.streams.arabella.at/arabella-christmas'],'','Hity','AT','p','de'],
+ ['Antenne Vorarlberg Christkindl Radio',['https://web.radio.antennevorarlberg.at/av-christkindl'],'','Kolędy i hity','AT','kp','de'],
+ ['Radio Xmas (Austria)',['https://www.radio-xmas.at:443/xmas?1512905036085','http://www.radio-xmas.at:443/xmas?1512905036085'],'','128 kbps','AT','p','en'],
+ ['Christmas Radio (Szwajcaria)',['https://xmasfm1.dmd2streaming.com/christmasradiofm-128.mp3','http://xmasfm1.dmd2streaming.com/christmasradiofm-128.mp3'],'','Klasyczne · 128 kbps','CH','c','de'],
+ ['Hotmix Christmas',['https://streaming.hotmixradio.com/hotmix-christmas-en-mp3?provider=radiobrowser'],'','128 kbps','FR','p','fr'],
+ ['La radio du père Noël',['https://c26.radioboss.fm:8320/stream'],'','Piosenki dla dzieci · 192 kbps','FR','d','fr'],
+ ['Crooner Radio Christmas',['https://croonerradio_christmas.ice.infomaniak.ch/croonerradio-christmas-midfi.mp3','http://croonerradio_christmas.ice.infomaniak.ch/croonerradio-christmas-midfi.mp3'],'','Crooners · 128 kbps','FR','j','fr'],
+ ['Free FM X-Mas (Madryt)',['https://stream.zeno.fm/h60er015v68uv','http://stream.zeno.fm/h60er015v68uv'],'','112 kbps','ES','p','es'],
+ ['Nadal iradio (Galicja)',['https://pl.crystalweb.net:5112/stream'],'','Po galicyjsku · 128 kbps','ES','k','other'],
+ ['Rádio Comercial Natal',['https://stream-icy.bauermedia.pt/rcxmas.aac'],'','127 kbps','PT','p','other'],
+ ['Lo spirito del Natale',['https://radio.celodex.com/stream/natale.mp3'],'','Włoskie kolędy · 128 kbps','IT','k','other'],
+ ['Traditional Christmas (Włochy)',['https://icecast.unitedradio.it/um033.mp3','http://icecast.unitedradio.it/um033.mp3'],'','Tradycyjne · 128 kbps','IT','k','other'],
+ ['Radio Padova Christmas',['https://sphera.fluidstream.eu/rpd_christmas.mp3'],'','192 kbps','IT','p','other'],
+ ['Julkanalen (Szwecja)',['https://fm10-ice.stream.khz.se/fm10_mp3','http://fm10-ice.stream.khz.se/fm10_mp3'],'','128 kbps','SE','p','other'],
+ ['P24-7 JuleRadioen',['https://live-bauerno.sharp-stream.com/station17_no_mp3'],'','128 kbps','NO','p','other'],
+ ['Radio Jul i Innlandet',['https://lyd.radioene.no/jul.mp3'],'','128 kbps','NO','p','other'],
+ ['Julekanalen (Classic FM Jul)',['https://netradio.julekanalen.dk/julekanalen'],'','Klasycznie · 192 kbps','DK','kc','other'],
+ ['Globus Guld Jul',['https://stream.probroadcast.dk/guldjul'],'','192 kbps','DK','p','other'],
+ ['Rádio Koleda',['https://ice3.radia.cz/koleda_64.aac'],'','Czeskie kolędy · 64 kbps','CZ','k','other'],
+ ['Christmas FM Hungary',['https://stream1.christmasfm.hu/live.mp3'],'','192 kbps','HU','p','other'],
+ ['Oxygen Xmas',['https://oxygenmusic.hu:8000/xmas_320'],'','Węgierskie święta · 160 kbps','HU','p','other'],
+ ['COOLFM Karácsonyi Dalok',['https://mediagw.e-tiger.net/stream/zc27'],'','128 kbps','HU','p','other'],
+ ['JOE Christmas',['https://audio-streaming.joe.be/joe-christmas.aac'],'','96 kbps','BE','p','other'],
+ ['Be One – Xmas',['https://live.radiostudio.be/beonexmas','http://live.radiostudio.be/beonexmas'],'','192 kbps','BE','p','other'],
+ ['Antena Xmas (Chorwacja)',['https://audio.social3.hr/listen/antena_rock/radio.mp3'],'','128 kbps','HR','p','other'],
+ ['Коледно радио (Bułgaria)',['https://play.global.audio/radio1-koledahi.aac'],'','Kolędy i hity · 128 kbps','BG','kp','other'],
+ ['Metro Love Xmas Radio',['https://radio.jump.bg/proxy/feedyyy02?mp=/MLR70S'],'','Bułgarskie święta','BG','p','other'],
+ ['Radio GMusic Colinde',['https://s9.webradio-hosting.com/proxy/rgmcolinde/stream'],'','Rumuńskie kolędy · 128 kbps','RO','k','other'],
+ ['Smart Radio – Smart for Christmas',['https://web.smartradio.ro:8443/smartforchristmas'],'','64 kbps','RO','p','other'],
+ ['Rainbow 89 Christmas',['https://stream.radiojar.com/4nwwcyesv8hvv','http://stream.radiojar.com/4nwwcyesv8hvv'],'','Salonicki','GR','p','other'],
+ ['Retro FM – Jõulud',['https://stream.skymedia.ee/live/RetroJ6ulud'],'','Z Tallina','EE','p','other'],
+ ['Radio Relax Christmas (Ukraina)',['https://online.radiorelax.ua/RadioRelax_Christmas_HD'],'','Spokojnie · 320 kbps','UA','i','other'],
+ ['Radio Jazz Christmas (Ukraina)',['https://online.radiojazz.ua/RadioJazz_Christmas_HD'],'','Jazz · 320 kbps','UA','j','other'],
+ ['Happy Christmas Radio (Kanada)',['https://radio1.streamserver.link/radio/8070/hcr-aac','http://radio1.streamserver.link/radio/8070/hcr-aac'],'','Ontario · 64 kbps','CA','p','en'],
+ ['Merry Christmas Radio (Kanada)',['https://radio1.streamserver.link/radio/8090/mcr-aac','http://radio1.streamserver.link/radio/8090/mcr-aac'],'','Ontario · 64 kbps','CA','p','en'],
+ ['melyh christmas (Meksyk)',['https://stream.zeno.fm/rks5ag8p2w9uv'],'','128 kbps','MX','p','es'],
+ ['Diciembre Radio Colombia',['https://stream.zeno.fm/8mklmefaucjuv'],'','Música navideña · 128 kbps','CO','p','es'],
+ ['Navidad Venezuela',['https://stream.zeno.fm/vbvpvf6a6uvtv'],'','Gaitas i kolędy · 128 kbps','VE','pk','es'],
+ ['Radio Visión (Chile)',['https://neondex.cl/listen/radio_vision/radio.mp3'],'','192 kbps','CL','p','es'],
+ ['J-Pop Christmas',['https://cast3.torontocast.com:1170/;'],'','Japońskie świąteczne','JP','p','other'],
+ ['OPM Christmas (Filipiny)',['https://listen.streamaudio.co/proxy/kaibiganradio/opmxmas'],'','Filipińskie przeboje · 64 kbps','PH','p','other'],
+ ['Christmas Radio Philippines',['https://us1.amfmph.com/ssl/christmasradio?mp=/stream&1641738050672'],'','64 kbps','PH','p','en'],
+ ['Tinder Radio – Christmas Carols',['https://streaming.exclusive.radio/er/christmascarols/icecast.audio'],'','Kolędy','AE','k','en'],
+ ['Christmas Hope (Australia)',['https://23163.live.streamtheworld.com/2CBA_CHRISTMASHOPEAAC.aac'],'','Kolędy · 128 kbps','AU','k','en'],
+ ['Treasure Emporium Christmas Radio',['https://stream.zeno.fm/gker4h42c48uv','http://stream.zeno.fm/gker4h42c48uv'],'','Australia · 128 kbps','AU','p','en']],
+big:[['RMF FM',['https://rs101-krk-cyfronet.rmfstream.pl/RMFFM48','http://195.150.20.9/RMFFM48'],'https://www.rmf.fm/assets/images/favicon/apple-icon-120x120.png?3'],
+ ['Radio ZET',['https://hub.radiostream.pl/stream.pls?radio=8400&type=none&dist=zet&app=none&coding=aac&redirect=true'],'https://gfx-player.radiozet.pl/design/player_radiozet/images/favicon/apple-touch-icon.png'],
+ ['Radio ESKA',['https://ic1.smcdn.pl/2380-1.mp3'],''],
+ ['Polskie Radio Jedynka',['https://stream11.polskieradio.pl/pr1/pr1.sdp/playlist.m3u8','http://stream3.polskieradio.pl:8900/;'],''],['Polskie Radio Dwójka',['https://stream12.polskieradio.pl/pr2/pr2.sdp/playlist.m3u8','http://mp3.polskieradio.pl:8952/'],''],
+ ['Polskie Radio Trójka',['https://stream13.polskieradio.pl/pr3/pr3.sdp/playlist.m3u8','http://mp3.polskieradio.pl:8904/'],''],['Polskie Radio Czwórka',['https://stream14.polskieradio.pl/pr4/pr4.sdp/playlist.m3u8','http://stream3.polskieradio.pl:8956/;'],''],
+ ['Radio Maryja',['https://radiomaryja.fastcast4u.com/proxy/radiomaryja?mp=/1','http://198.50.238.178:5946/stream'],''],['TOK FM',['https://radiostream.pl/tuba10-1.aac','http://radiostream.pl/tuba10-1.aac'],'https://static.im-g.pl/im/6/7455/m7455556.gif'],
+ ['Antyradio',['https://n-4-4.dcs.redcdn.pl/sc/o2/Eurozet/live/antyradio.livx'],'https://gfx.antyradio.pl/design/antyradio/src/images/favicon/favicon_180x180.png'],
+ ['Radio Złote Przeboje',['https://radiostream.pl/tuba8926-1.mp3','http://radiostream.pl/tuba8926-1.mp3'],'https://static.fm.tuba.pl/stations/_img/zlote-przeboje_512.png'],
+ ['Meloradio',['https://r.dcs.redcdn.pl/sc/o2/Eurozet/live/meloradio.livx?audio=5'],''],
+ ['VOX FM',['https://ic1.smcdn.pl/3990-1.mp3','http://ic1.smcdn.pl/3990-1.mp3'],'https://www.voxfm.pl/apple-touch-icon.png'],
+ ['RMF MAXX',['https://rs202-krk.rmfstream.pl/RMFMAXXX48','http://195.150.20.242/rmf_maxxx'],''],
+ ['Chillizet',['https://ch01.cdn.eurozet.pl/CHILAD.mp3'],''],['Radio Plus',['https://pl02.cdn.eurozet.pl/plu-waw.mp3'],'https://www.radioplus.pl/favicon.ico'],
+ ['Radio Nowy Świat',['https://go-audio.toya.net.pl/63214'],''],['Radio 357',['https://n-11-21.dcs.redcdn.pl/sc/o2/radio357/live/radio357_pr.livx?preroll=0'],''],
+ ['Radio Eska Rock',['https://n05-eu2.rcs.revma.com/1nnezw8qz7zuv','http://n05-eu2.rcs.revma.com/1nnezw8qz7zuv'],''],['Radio Kolor',['https://stream.rcs.revma.com/zbq79057xd3vv'],'']]
+};
+const mk=(pfx,[name,urls,logo,sub,cc,g,lang])=>enrichStatic({key:pfx+name,name,urls,logo:logo||'',sub:sub||'',cc:cc||'PL',genre:(g||'').split('').filter(Boolean),lang:lang||'pl'});
+const lists={pl:BAKED.pl.map(s=>mk('pl:',s)),world:[...BAKED.world.map(s=>mk('w:',s)),...SOMA],big:BAKED.big.map(s=>mk('big:',s)),rmf:[]};
+/* duże polskie stacje: [nazwa na liście, frazy do szukania w bazie] */
+const BIG=[
+ ['RMF FM',['RMF FM']],['Radio ZET',['Radio ZET']],['Radio ESKA',['Radio ESKA','ESKA']],
+ ['Polskie Radio Jedynka',['Jedynka','Polskie Radio 1','PR1']],['Polskie Radio Trójka',['Trójka','Polskie Radio 3','PR3']],
+ ['Polskie Radio Dwójka',['Dwójka','Polskie Radio 2']],['Polskie Radio Czwórka',['Czwórka','Polskie Radio 4']],
+ ['Radio Maryja',['Radio Maryja']],['TOK FM',['TOK FM']],['Antyradio',['Antyradio']],
+ ['Radio Złote Przeboje',['Złote Przeboje']],['Meloradio',['Meloradio']],['VOX FM',['VOX FM']],
+ ['RMF MAXX',['RMF MAXX','RMF MAXXX']],['Chillizet',['Chillizet','Chilli ZET']],['Radio Plus',['Radio Plus']],
+ ['Radio Nowy Świat',['Nowy Świat']],['Radio 357',['Radio 357','357']],['Radio Eska Rock',['Eska Rock']],['Radio Kolor',['Radio Kolor']]
+];
+async function findBig([label,terms]){
+  for(const t of terms){
+    const r=(await api('stations/search?countrycode=PL&name='+encodeURIComponent(t)+'&hidebroken=true&order=clickcount&reverse=true&limit=15')).filter(playable);
+    if(!r.length)continue;
+    const low=t.toLowerCase();
+    const best=r.find(s=>s.name.trim().toLowerCase()===low)||r.find(s=>s.name.toLowerCase().startsWith(low))||r[0];
+    const st=norm(best);st.key='big:'+label;st.name=label;st.sub=best.bitrate?best.bitrate+' kbps':'';st.country='Polska';st.cc='PL';st.genre=[];st.lang='pl';enrichStatic(st);
+    st.urls=[...new Set(r.filter(s=>s.name.toLowerCase().includes(low)).slice(0,3).map(s=>s.url_resolved).filter(u=>u!==best.url_resolved))];
+    st.urls.unshift(best.url_resolved);
+    return st;
+  }
+  return null;
+}
+async function loadBig(){
+  const found=(await Promise.all(BIG.map(b=>findBig(b).catch(()=>null)))).filter(Boolean);
+  for(const st of found){
+    const e=lists.big.find(x=>x.name===st.name);
+    if(e){for(const u of st.urls)if(!e.urls.includes(u))e.urls.push(u);if(!e.logo)e.logo=st.logo;if(!e.sub)e.sub=st.sub}
+    else lists.big.push(st);
+  }
+  onFilters();
+  const last=store.get('last',null);if(last&&!cur){const s=lists.big.find(x=>x.key===last);if(s)show(s)}
+}
+let bigLoaded=true;
+let tab='pl',cur=null,curIdx=-1,urlIdx=0,favs=store.get('favs',{}),nowTimer=null;
+const A1=$('audio'),A2=document.createElement('audio');A2.crossOrigin='anonymous';A2.preload='none';document.body.appendChild(A2);
+let audio=A1;A1.volume=A2.volume=store.get('vol',0.7);$('vol').value=A1.volume;
+let vizCtx=null,analyser=null,freq=null;const corsCache={};
+function onAudio(ev,fn){[A1,A2].forEach(el=>el.addEventListener(ev,e=>{if(el===audio)fn(e)}))}
+
+/* radio-browser API z zapasowymi serwerami */
+const SERVERS=['de1','de2','nl1','at1','fi1'];
+async function api(path){
+  for(const s of SERVERS){
+    try{const r=await fetch('https://'+s+'.api.radio-browser.info/json/'+path,{signal:AbortSignal.timeout(8000)});if(r.ok)return await r.json()}catch(e){}
+  }
+  return [];
+}
+const playable=s=>s.url_resolved&&!s.hls&&!/\.m3u8/i.test(s.url_resolved)&&/mp3|aac|ogg|opus|^$/i.test(s.codec||'');
+function norm(s){
+  const tags=(s.tags||'').split(',').filter(Boolean).slice(0,3).join(', ');
+  const cc=(s.countrycode||'').toUpperCase();
+  const o={key:'rb:'+s.stationuuid,uuid:s.stationuuid,name:(s.name||'').trim(),sub:[tags,s.bitrate?s.bitrate+' kbps':''].filter(Boolean).join(' · '),
+    country:s.country||'',urls:[s.url_resolved],logo:s.favicon||'',votes:s.votes||0,clicks:s.clickcount||0,
+    cc,lang:guessLang(s.language)||(cc==='PL'?'pl':''),genre:guessGenre(s.name||'',s.tags||'')};
+  if(s.geo_lat!=null&&s.geo_long!=null){o.lat=s.geo_lat;o.lng=s.geo_long}
+  return enrichStatic(o);
+}
+function dedupe(arr){
+  const seen=new Set();return arr.filter(s=>{const k=s.urls[0].replace(/^https?:\/\//,'').toLowerCase(),n=s.name.toLowerCase();if(seen.has(k)||seen.has(n))return false;seen.add(k);seen.add(n);return true});
+}
+const q='&hidebroken=true&order=clickcount&reverse=true&limit=60';
+async function load(){
+  const [a,b,c,d,e,f,g]=await Promise.all([
+    api('stations/search?countrycode=PL&tag=christmas'+q),
+    api('stations/search?countrycode=PL&name='+encodeURIComponent('święta')+q),
+    api('stations/search?countrycode=PL&name='+encodeURIComponent('kolęd')+q),
+    api('stations/search?countrycode=PL&tag='+encodeURIComponent('kolędy')+q),
+    api('stations/search?countrycode=PL&name=christmas'+q),
+    api('stations/search?tag=christmas'+q.replace('limit=60','limit=120')),
+    api('stations/search?tag=xmas'+q)
+  ]);
+  const polish=[...a,...b,...c,...d,...e].filter(playable).map(norm);
+  lists.pl=dedupe([...lists.pl,...polish.sort((x,y)=>y.clicks-x.clicks)]);
+  const world=[...f,...g].filter(s=>playable(s)&&s.countrycode!=='PL').map(norm).sort((x,y)=>y.clicks-x.clicks);
+  lists.world=dedupe([...lists.world,...world]);
+  if(!lists.pl.length){tab='world';setTab()}
+  onFilters();
+  const last=store.get('last',null);
+  if(last){const all=[...lists.pl,...lists.world];const s=all.find(x=>x.key===last);if(s)show(s)}
+}
+
+function currentList(){
+  if(tab==='fav')return Object.values(favs).map(f=>findStation(f.key)||enrichStatic(Object.assign({genre:[],lang:'',cc:f.cc||''},f)));
+  return lists[tab];
+}
+function visible(){return currentList().filter(s=>passes(s))}
+function icon(s){return s.logo?'<img src="'+esc(s.logo)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createRange().createContextualFragment(window.__FLAKE))">':FLAKE}
+window.__FLAKE=FLAKE;
+function render(){
+  const v=visible();
+  $('grid').innerHTML=v.map((s,i)=>'<div class="card'+(cur&&cur.key===s.key?' on':'')+'" data-i="'+i+'" role="button" tabindex="0">'+
+    '<div class="ic">'+icon(s)+'</div><div class="t"><div class="n">'+esc(s.name)+'</div><div class="s">'+esc([s.country,s.sub].filter(Boolean).join(' · '))+'</div></div>'+
+    '<button class="fav'+(favs[s.key]?' y':'')+'" data-f="'+i+'" aria-label="Ulubione">'+HEART+'</button></div>').join('');
+  $('msg').textContent=v.length?'':(tab==='big'&&!bigLoaded)?'Ładuję duże stacje…':(tab==='fav'?'Nie masz jeszcze ulubionych. Kliknij serduszko przy stacji.':($('q').value?'Nic nie znalazłem.':'Nie udało się pobrać stacji. Sprawdź internet i odśwież stronę.'));
+  try{updateFound()}catch(e){}
+}
+
+function show(s){
+  cur=s;$('stName').textContent=s.name;$('stSub').textContent=[s.country,s.sub].filter(Boolean).join(' · ');
+  $('logo').innerHTML=icon(s);render();
+  try{mapPulse()}catch(e){}
+}
+function setStatus(t,playing){$('status').textContent=t;$('radio').classList.toggle('playing',!!playing);$('playIc').innerHTML=playing?PAUSE:PLAY;try{syncFire()}catch(e){}}
+function play(s){
+  ensureCtx();
+  if(s)show(s);if(!cur)return;
+  urlIdx=0;store.set('last',cur.key);start();
+  if(cur.uuid)api('url/'+cur.uuid).catch(()=>{});
+  nowPlaying();
+}
+let connTimer=null,live=false;
+function nextUrlOrFail(msg){
+  if(cur&&urlIdx<cur.urls.length-1){urlIdx++;start()}
+  else{setStatus('Stacja chwilowo niedostępna',false);$('status').title=msg||'';showAlt()}
+}
+function showAlt(){
+  const a=$('alt');if(!cur){a.hidden=true;return}
+  const all=allStations().filter(s=>s.key!==cur.key);
+  const shuffle=arr=>arr.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+  const same=shuffle(all.filter(s=>s.cc&&s.cc===cur.cc)).slice(0,2);
+  const gen=shuffle(all.filter(s=>s.cc!==cur.cc&&(s.genre||[]).some(g=>(cur.genre||[]).includes(g)))).slice(0,2);
+  const pick=[...same,...gen].slice(0,3);
+  if(!pick.length){a.hidden=true;return}
+  a.hidden=false;
+  a.innerHTML='<span>Spróbuj zamiast niej:</span> '+pick.map(s=>'<button type="button" class="go sm" data-k="'+esc(s.key)+'">'+esc(s.name)+'</button>').join('');
+}
+let gen=0,curUrl='';
+function start(){
+  setStatus('Łączę…',false);live=false;$('alt').hidden=true;$('status').title='';
+  clearTimeout(connTimer);
+  if(location.protocol==='https:'){while(urlIdx<cur.urls.length-1&&/^http:/.test(cur.urls[urlIdx]))urlIdx++}
+  const my=++gen,url=cur.urls[urlIdx];curUrl=url;
+  const go=el=>{
+    if(my!==gen)return;
+    const other=el===A1?A2:A1;audio=el;
+    if(other.getAttribute('src')){other.pause();other.removeAttribute('src');try{other.load()}catch(e){}}
+    el.src=url;
+    el.play().catch(e=>{if(e&&e.name==='NotAllowedError'&&my===gen)setStatus('Przeglądarka zablokowała dźwięk. Kliknij czerwony przycisk Play.',false)});
+    connTimer=setTimeout(()=>{if(!live&&my===gen)nextUrlOrFail('Ta stacja się nie odzywa.')},12000);
+  };
+  if(vizCtx&&vizCtx.state==='suspended'){try{vizCtx.resume().catch(()=>{})}catch(e){}}
+  if(!vizCtx){go(A1);return}
+  corsOK(url).then(ok=>go(ok&&vizCtx&&vizCtx.state==='running'?A2:A1));
+}
+onAudio('playing',()=>{live=true;clearTimeout(connTimer);setStatus('Na żywo',true)});
+onAudio('waiting',()=>setStatus('Buforuję…',true));
+onAudio('pause',()=>setStatus('Pauza',false));
+onAudio('error',()=>{
+  if(!cur||!audio.getAttribute('src'))return;
+  clearTimeout(connTimer);
+  if(audio===A2){corsCache[curUrl]=false;start();return}
+  nextUrlOrFail('Ta stacja teraz nie gra (kod błędu '+(audio.error?audio.error.code:'?')+').');
+});
+/* co gra + wykrywanie reklam (na podstawie danych, które publikują stacje) */
+const TAGS={ad:'Reklama lub przerwa',maybe:'Możliwa przerwa na reklamy',adend:'Reklamy się skończyły',music:'Muzyka'};
+function setTag(kind){const t=$('adTag');if(!kind){t.hidden=true;return}t.hidden=false;t.className='adtag '+kind;t.innerHTML='<i></i>'+TAGS[kind]}
+const ORB_EXTRA={'pl:RMF Kolędy':'rmfkoledy'};
+function judgeOrb(p,stationName){
+  const now=Date.now()/1000,a=p[0],t=dec(a.name),c=+a.created;
+  const mins=c?Math.max(0,Math.round((now-c)/60)):0;
+  const prev=p[1]?dec(p[1].name):'';
+  if(/stop ?ad ?break/i.test(t))return {kind:'adend',text:prev,mins};
+  if(/start ?ad|ad ?break|reklam|\bspot\b/i.test(t))return {kind:'ad',text:'',mins};
+  const n=nz(t),sn=nz(stationName).replace(/^radio /,'');
+  if(sn.length>=3&&new RegExp('(^| )'+sn.replace(/[^a-z0-9 ]/g,'')+'( |$)').test(n))return {kind:'ad',text:'zapowiedź stacji',mins};
+  if(mins>=11)return {kind:'maybe',text:t,mins};
+  return {kind:'music',text:t,mins};
+}
+function nowSource(s){
+  const steps=[];
+  if(s.soma)steps.push(async()=>{const j=await jget('https://somafm.com/songs/'+s.soma+'.json');const x=j&&j.songs&&j.songs[0];return x?{kind:'music',text:x.artist+' – '+x.title}:null});
+  const o=NP_ORB.find(x=>x[2]===s.key),slug=o?o[0]:ORB_EXTRA[s.key];
+  if(slug)steps.push(async()=>{const j=await jget('https://onlineradiobox.com/json/pl/'+slug+'/playlist/0');const p=j&&j.playlist;return p&&p.length?judgeOrb(p,s.name):null});
+  const rid=s.rmfId||Object.keys(NP_RMF_APP).find(i=>NP_RMF_APP[i]===s.key);
+  if(rid)steps.push(async()=>{const j=await jget('https://www.rmfon.pl/stacje/ajax_playing_main.txt');const v=j&&j['radio'+rid];return v&&v.utwor?{kind:'music',text:dec(v.name+' – '+v.utwor),noAd:true}:null});
+  if(!steps.length)return null;
+  return async()=>{for(const f of steps){const r=await f().catch(()=>null);if(r)return r}return null};
+}
+function nowPlaying(){
+  clearInterval(nowTimer);$('now').textContent='';setTag(null);
+  if(!cur)return;
+  const k=cur.key,src=nowSource(cur);
+  if(!src){$('now').textContent='🎵 Na żywo';return}
+  const run=async()=>{
+    const r=await src();if(!cur||cur.key!==k)return;
+    if(!r){$('now').textContent='🎵 Na żywo';setTag(null);return}
+    $('now').textContent=r.kind==='ad'?('Przerwa w muzyce'+(r.text?' ('+r.text+')':'')):r.kind==='adend'?('Wcześniej grało: '+(r.text||'?')):r.kind==='maybe'?('Ostatnio: '+r.text):('Teraz gra: '+r.text);
+    setTag(r.noAd?null:r.kind);
+  };
+  run();nowTimer=setInterval(run,15000);
+}
+function toggle(){
+  if(!cur){const v=visible();if(v.length)play(v[0]);return}
+  if(audio.paused||!audio.getAttribute('src')){if(!audio.getAttribute('src'))play();else audio.play().catch(()=>start())}
+  else audio.pause();
+}
+function step(d){
+  const v=visible();if(!v.length)return;
+  let i=cur?v.findIndex(s=>s.key===cur.key):-1;
+  i=(i+d+v.length)%v.length;play(v[i]);
+}
+$('play').onclick=toggle;$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+$('vol').oninput=e=>{A1.volume=A2.volume=+e.target.value;store.set('vol',A1.volume)};
+$('q').oninput=()=>onFilters();
+$('grid').addEventListener('click',e=>{
+  const f=e.target.closest('[data-f]');const v=visible();
+  if(f){e.stopPropagation();const s=v[+f.dataset.f];if(favs[s.key])delete favs[s.key];else favs[s.key]=s;store.set('favs',favs);render();return}
+  const c=e.target.closest('.card');if(c)play(v[+c.dataset.i]);
+});
+$('grid').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();play(visible()[+e.target.dataset.i])}});
+function setTab(){document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.t;setTab();render()});
+document.addEventListener('keydown',e=>{
+  if(e.target&&e.target.matches&&e.target.matches('input,button,[role=button],textarea,select,summary'))return;
+  if(fireOn&&e.code==='Space'){e.preventDefault();toggle();return}
+  if(e.code==='Space'){e.preventDefault();toggle()}
+  if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);
+});
+
+/* ===== Gdzie teraz leci: sprawdza, co aktualnie grają stacje ===== */
+const NP_ORB=[['radiozet','Radio ZET','big:Radio ZET'],['zetnaswieta','Radio ZET na Święta','pl:Radio ZET na Święta'],['meloradio','Meloradio','big:Meloradio'],
+ ['radionowyswiat','Radio Nowy Świat','big:Radio Nowy Świat'],['radioeska','Radio ESKA','big:Radio ESKA'],['radioeskarock','Radio Eska Rock','big:Radio Eska Rock'],
+ ['radiozloteprzeboje','Radio Złote Przeboje','big:Radio Złote Przeboje']];
+const NP_RMF_APP={5:'big:RMF FM',6:'big:RMF MAXX',17:'pl:RMF Święta',80:'pl:RMF Kolędy'};
+const nz=t=>String(t).toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+const dec=t=>{const x=document.createElement('textarea');x.innerHTML=String(t==null?'':t);return x.value.replace(/(\w)"(\w)/g,"$1'$2").trim()};
+const jget=async(u,ms)=>{try{const r=await fetch(u,{signal:AbortSignal.timeout?AbortSignal.timeout(ms||9000):undefined});return r.ok?await r.json():null}catch(e){return null}};
+let feed=[],feedAt=0,feedTime='',npBusy=null,lastHits=[];
+const XMAS_RMF=[17,80,128];
+async function loadFeed(){
+  const now=Date.now()/1000,items=[],tasks=[];
+  const push=(station,text,kind,mins,extra)=>{const t=dec(text);if(t.length>2&&!/stop ?ad ?break|start ?ad/i.test(t))items.push(Object.assign({station,text:t,h:nz(t),kind,mins},extra))};
+  tasks.push((async()=>{
+    const [st,lv]=await Promise.all([rmfList(),jget('https://www.rmfon.pl/stacje/ajax_playing_main.txt')]);
+    if(!st||!lv)return;
+    for(const s of st){const v=lv['radio'+s.id];if(!v||!v.utwor)continue;
+      const ex={app:NP_RMF_APP[s.id]||'',href:'https://www.rmfon.pl/stacja/'+s.slug,rmfId:+s.id,rmfName:s.name,slug:s.slug};
+      push(s.name,v.name+' – '+v.utwor,'now',0,ex);
+      const nx=(Array.isArray(v.next)?v.next:[])[0];
+      if(nx&&nx.utwor)push(s.name,(nx.name||'')+' – '+nx.utwor,'next',0,ex);
+    }
+  })());
+  for(const [slug,name,app] of NP_ORB)tasks.push((async()=>{
+    const j=await jget('https://onlineradiobox.com/json/pl/'+slug+'/playlist/0');const x=j&&j.playlist&&j.playlist[0];if(!x)return;
+    const c=+x.created,mins=c?Math.max(0,(now-c)/60):0;if(mins>6)return;
+    const sn=nz(name).replace(/^radio /,'');if(sn.length>2&&nz(x.name).includes(sn))return;
+    push(name,x.name,'now',Math.round(mins),{app});
+  })());
+  for(const ch of SOMA)tasks.push((async()=>{
+    const j=await jget('https://somafm.com/songs/'+ch.soma+'.json');const x=j&&j.songs&&j.songs[0];if(!x)return;
+    const mins=x.date?Math.max(0,(now-x.date)/60):0;if(mins>8)return;
+    push(ch.name,x.artist+' – '+x.title,'now',Math.round(mins),{app:ch.key});
+  })());
+  await Promise.all(tasks);
+  feed=items;feedAt=Date.now();
+  const d=new Date();feedTime=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
+  try{afterFeed()}catch(e){console.warn(e)}
+}
+let rmfListP=null;
+function rmfList(){if(!rmfListP)rmfListP=jget('https://www.rmfon.pl/json/stations.txt').then(j=>{if(!j)rmfListP=null;return j});return rmfListP}
+/* stacje RMF ON włączane „na żądanie”: adresy strumieni pobierane z RMF przy pierwszym kliknięciu */
+async function rmfStation(id,name,slug){
+  id=+id;if(NP_RMF_APP[id]){const b=findStation(NP_RMF_APP[id]);if(b)return b}
+  const key='rmf:'+id;let s=findStation(key);if(s)return s;
+  if(!name){const l=await rmfList();const e=l&&l.find(x=>+x.id===id);if(e){name=e.name;slug=e.slug}}
+  let t='';try{const r=await fetch('https://www.rmfon.pl/stacje/flash_aac_'+id+'.xml.txt');if(r.ok)t=await r.text()}catch(e){}
+  const urls=[...t.matchAll(/<item[^>]*>([^<]+)<\/item>/g)].map(m=>m[1].trim()).filter(u=>/^https?:\/\//.test(u)).slice(0,4);
+  if(!urls.length)return null;
+  s=enrichStatic({key,name:name||('RMF ON #'+id),urls,logo:RMF,sub:'RMF ON',cc:'PL',lang:'pl',genre:guessGenre(name||'',''),rmfId:id,slug:slug||''});
+  if(!findStation(key))lists.rmf.push(s);
+  return s;
+}
+const itemKey=i=>i.app||(i.rmfId?(NP_RMF_APP[i.rmfId]||'rmf:'+i.rmfId):'');
+const itemPlayable=i=>!!((i.app&&findStation(i.app))||i.rmfId);
+async function playItem(i){
+  let s=i.app&&findStation(i.app);
+  if(!s&&i.rmfId)s=await rmfStation(i.rmfId,i.rmfName,i.slug);
+  if(s){play(s);return s}
+  toast('Nie udało się włączyć tej stacji.');return null;
+}
+function ensureFeed(force){
+  if(npBusy)return npBusy;
+  if(!force&&feed.length&&Date.now()-feedAt<20000)return Promise.resolve();
+  npBusy=loadFeed().finally(()=>{npBusy=null});return npBusy;
+}
+const findStation=k=>k&&[...lists.pl,...lists.world,...lists.big,...lists.rmf].find(s=>s.key===k);
+function matchQ(i,q){const toks=nz(q).split(' ').filter(Boolean);return toks.length>0&&toks.every(t=>i.h.includes(t))}
+function npHint(){
+  return '<div class="chips">'+['Last Christmas','Mariah Carey','Boney M','Michael Bublé','Sylwia Grzeszczak'].map(c=>'<button type="button" class="chip2" data-q="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>';
+}
+function renderNpAct(raw){
+  const q=nz(raw),box=$('npAct');
+  if(q.length<2){box.innerHTML='';return}
+  const watched=watches.some(w=>nz(w)===q),djOn=dj&&nz(dj.q)===q;
+  box.innerHTML='<button type="button" class="go" data-act="watch"'+(watched?' disabled':'')+'>'+(watched?'✓ Czekasz na „'+esc(raw)+'”':'🔔 Powiadom mnie, gdy zagrają „'+esc(raw)+'”')+'</button>'+
+    '<button type="button" class="go'+(djOn?' on':'')+'" data-act="dj">'+(djOn?'■ Zatrzymaj Auto-DJ':'🔁 Auto-DJ: graj ciągle „'+esc(raw)+'”')+'</button>';
+}
+function npRender(){
+  const raw=$('np').value.trim(),q=nz(raw),out=$('npOut'),info=$('npInfo');
+  renderNpAct(raw);
+  if(q.length<2){out.innerHTML=npHint();info.textContent='Wpisz utwór albo wykonawcę, a pokażę stacje, na których leci to w tej chwili.';lastHits=[];return}
+  if(!feed.length){out.innerHTML='';info.textContent='Nie udało się pobrać danych ze stacji. Sprawdź internet i otwórz plik w zwykłej przeglądarce (nie w podglądzie Claude).';return}
+  const stations=new Set(feed.map(i=>i.station)).size;
+  const rank={now:0,next:1};
+  const hits=feed.filter(i=>matchQ(i,q)).sort((a,b)=>rank[a.kind]-rank[b.kind]||(itemPlayable(b)?1:0)-(itemPlayable(a)?1:0)||a.mins-b.mins);
+  lastHits=hits;
+  const nNow=hits.filter(h=>h.kind==='now').length,nNext=hits.length-nNow;
+  const pl3=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c;
+  info.textContent='Sprawdziłem '+stations+' '+pl3(stations,'stację','stacje','stacji')+' o '+feedTime+'. '+(hits.length?('Leci teraz: '+nNow+(nNext?', zaraz zacznie się: '+nNext:'')+'.'):'W tej chwili nikt tego nie gra. Kliknij 🔔, a dam znać, gdy zagrają.');
+  out.innerHTML=hits.slice(0,40).map((i,idx)=>{
+    const act=itemPlayable(i)?'<button type="button" class="go" data-pi="'+idx+'">Słuchaj</button>':(i.href?'<a class="go" href="'+esc(i.href)+'" target="_blank" rel="noopener">Otwórz</a>':'');
+    return '<div class="hit"><div class="hi"><div class="hs">'+esc(i.station)+'</div><div class="ht">'+esc(i.text)+'</div></div><span class="chip '+i.kind+'">'+(i.kind==='now'?'Teraz':'Zaraz, jako następny')+'</span>'+act+'</div>';
+  }).join('')+(hits.length>40?'<div class="msg">…i jeszcze '+(hits.length-40)+'. Dopisz więcej słów, żeby zawęzić.</div>':'');
+}
+async function npGo(force){
+  const q=nz($('np').value);
+  if(q.length<2){npRender();return}
+  if(force||!feed.length||Date.now()-feedAt>=20000){$('npInfo').textContent='Sprawdzam, co leci w radiach…';await ensureFeed(force)}
+  npRender();
+}
+let npDeb=null;
+$('np').addEventListener('input',()=>{clearTimeout(npDeb);npDeb=setTimeout(()=>npGo(false),300)});
+$('np').addEventListener('focus',()=>{ensureFeed(false)});
+$('npForm').addEventListener('submit',e=>{e.preventDefault();npGo(false)});
+$('npOut').addEventListener('click',e=>{
+  const c=e.target.closest('[data-q]');if(c){$('np').value=c.dataset.q;npGo(false);return}
+  const g=e.target.closest('[data-pi]');if(g){const i=lastHits[+g.dataset.pi];if(i){playItem(i);try{window.scrollTo({top:0,behavior:'smooth'})}catch(x){}}}
+});
+$('npAct').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const raw=$('np').value.trim();
+  if(b.dataset.act==='watch')addWatch(raw);else toggleDJ(raw);
+});
+
+/* ===== powiadomienia: czekanie na utwór / wykonawcę ===== */
+let watches=store.get('watch',[]);const notified={};
+function renderWatch(){
+  const b=$('watchBox');
+  if(!watches.length){b.innerHTML='';b.hidden=true;return}
+  b.hidden=false;
+  b.innerHTML='<div class="wl">🔔 Czekasz na (sprawdzam co 20 s, dopóki ta strona jest otwarta):</div><div class="chips">'+watches.map((w,i)=>'<span class="wchip">'+esc(w)+'<button type="button" data-wdel="'+i+'" aria-label="Przestań czekać na '+esc(w)+'">✕</button></span>').join('')+'</div>';
+}
+function addWatch(raw){
+  raw=String(raw||'').trim();if(nz(raw).length<2)return;
+  if(watches.some(w=>nz(w)===nz(raw))){toast('Już czekasz na „'+raw+'”.');return}
+  if(watches.length>=12){toast('Możesz czekać maksymalnie na 12 rzeczy naraz.');return}
+  watches.push(raw);store.set('watch',watches);renderWatch();npRender();
+  ensureCtx();
+  try{if('Notification' in window&&Notification.permission==='default'){const p=Notification.requestPermission();if(p&&p.catch)p.catch(()=>{})}}catch(e){}
+  toast('🔔 Dam znać, gdy któreś radio zagra „'+raw+'”.');
+  ensureFeed(true);
+}
+$('watchBox').addEventListener('click',e=>{const b=e.target.closest('[data-wdel]');if(!b)return;watches.splice(+b.dataset.wdel,1);store.set('watch',watches);renderWatch();npRender()});
+function checkWatches(){
+  const t=Date.now();let sent=0;
+  for(const w of watches)for(const i of feed){
+    if(i.kind!=='now'||!matchQ(i,w))continue;
+    const k=nz(w)+'|'+i.station+'|'+i.h;
+    if(notified[k]&&t-notified[k]<20*60e3)continue;
+    notified[k]=t;
+    if(cur&&itemKey(i)===cur.key&&!audio.paused)continue;
+    if(sent++<3)notify(i,w);
+  }
+}
+function notify(i,w){
+  const box=$('notes'),el=document.createElement('div');el.className='note';el.setAttribute('role','alert');
+  el.innerHTML='<div class="nt">🔔 Leci „'+esc(w)+'”!</div><div>'+esc(i.text)+'<br><small>'+esc(i.station)+'</small></div><div class="row">'+
+    (itemPlayable(i)?'<button type="button" class="go sm" data-n="play">▶ Słuchaj</button>':(i.href?'<a class="go sm" href="'+esc(i.href)+'" target="_blank" rel="noopener">Otwórz w RMF ON</a>':''))+
+    '<button type="button" class="go sm" data-n="x">Zamknij</button></div>';
+  el._item=i;box.prepend(el);while(box.children.length>4)box.lastChild.remove();
+  setTimeout(()=>el.remove(),90000);
+  chime();flashTitle('🔔 '+i.text);
+  try{if('Notification' in window&&Notification.permission==='granted'){const n=new Notification('Leci „'+w+'”',{body:i.text+' · '+i.station,tag:'xr-'+i.station});n.onclick=()=>{try{window.focus()}catch(e){}playItem(i);n.close()}}}catch(e){}
+}
+$('notes').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=b.closest('.note');if(b.dataset.n==='play'&&n._item)playItem(n._item);n.remove()});
+function chime(){
+  if(!vizCtx||vizCtx.state!=='running')return;
+  try{const t=vizCtx.currentTime;[[880,0],[1318.5,.16]].forEach(([f,d])=>{const o=vizCtx.createOscillator(),g=vizCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.18,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.6);o.connect(g);g.connect(vizCtx.destination);o.start(t+d);o.stop(t+d+.65)})}catch(e){}
+}
+let titleT=null;const baseTitle=document.title;
+function flashTitle(t){
+  clearInterval(titleT);let n=0;
+  titleT=setInterval(()=>{document.title=(n++%2)?baseTitle:t;if(n>20||(!document.hidden&&n>6)){clearInterval(titleT);document.title=baseTitle}},900);
+}
+
+/* ===== Auto-DJ: przełącza radia tak, żeby ciągle grał wybrany wykonawca ===== */
+let dj=null;
+function setDJ(t){$('djTxt').textContent=t}
+function toggleDJ(raw){
+  raw=String(raw||'').trim();if(nz(raw).length<2)return;
+  if(dj&&nz(dj.q)===nz(raw)){stopDJ();return}
+  dj={q:raw};ensureCtx();
+  $('djBar').hidden=false;setDJ('🔁 Auto-DJ szuka radia, w którym leci „'+raw+'”…');
+  npRender();ensureFeed(true).then(()=>djTick());
+}
+function stopDJ(){dj=null;$('djBar').hidden=true;npRender()}
+$('djStop').onclick=stopDJ;
+function djTick(){
+  if(!dj)return;
+  if(cur&&audio.paused&&audio.getAttribute('src')){setDJ('🔁 Auto-DJ czeka: radio jest na pauzie. Kliknij ▶, żeby wrócić.');return}
+  const m=feed.filter(i=>i.kind==='now'&&matchQ(i,dj.q)&&itemPlayable(i));
+  const onCur=cur&&m.find(i=>itemKey(i)===cur.key);
+  if(onCur){setDJ('🔁 Auto-DJ: gra „'+onCur.text+'” ('+onCur.station+'). Gdy się skończy, poszukam następnego.');return}
+  if(m.length){
+    const pick=m.slice().sort((a,b)=>a.mins-b.mins)[0];
+    setDJ('🔁 Auto-DJ: przełączam na '+pick.station+': „'+pick.text+'”.');
+    toast('🔁 '+pick.station+': '+pick.text);playItem(pick);return;
+  }
+  const soon=feed.find(i=>i.kind==='next'&&matchQ(i,dj.q)&&itemPlayable(i));
+  if(soon){
+    if(!(cur&&itemKey(soon)===cur.key)){toast('🔁 Za chwilę: '+soon.text);playItem(soon)}
+    setDJ('🔁 Auto-DJ: w '+soon.station+' jako następny poleci „'+soon.text+'”. Ta stacja już gra.');return;
+  }
+  setDJ('🔁 Auto-DJ: teraz nikt nie gra „'+dj.q+'”. Zostawiam obecną stację i sprawdzam co 20 s.');
+}
+function afterFeed(){checkWatches();djTick()}
+setInterval(()=>{
+  const q=nz($('np').value).length>=2;
+  if(!(watches.length||dj||q))return;
+  ensureFeed(true).then(()=>{if(q)npRender()});
+},20000);
+renderWatch();
+npRender();
+
+/* ===== filtry: gatunek, kontynent, język, tekst (działają razem, zapamiętywane) ===== */
+const F=Object.assign({g:[],c:[],l:[],q:''},store.get('filters',{}));
+let view=store.get('view','list');
+const langKey=s=>LANGS[s.lang]?s.lang:'other';
+const allStations=()=>{const seen=new Set(),out=[];for(const s of [...lists.pl,...lists.world,...lists.big,...lists.rmf]){if(!seen.has(s.key)){seen.add(s.key);out.push(s)}}return out};
+function passes(s,skip){
+  if(skip!=='g'&&F.g.length&&!(s.genre||[]).some(x=>F.g.includes(x)))return false;
+  if(skip!=='c'&&F.c.length&&!F.c.includes(s.continent))return false;
+  if(skip!=='l'&&F.l.length&&!F.l.includes(langKey(s)))return false;
+  const t=nz($('q').value);
+  if(t){const h=nz(s.name+' '+s.sub+' '+s.country);if(!t.split(' ').every(w=>h.includes(w)))return false}
+  return true;
+}
+function chipHTML(group,key,label,n,on){
+  return '<button type="button" class="fchip" data-fg="'+group+'" data-fk="'+esc(key)+'" aria-pressed="'+on+'"'+(n===0&&!on?' disabled':'')+'>'+esc(label)+'<i>'+n+'</i></button>';
+}
+function buildChips(){
+  const all=allStations();
+  const cnt=(grp,fn)=>all.filter(s=>passes(s,grp)&&fn(s)).length;
+  $('fGenre').innerHTML=Object.entries(GEN).map(([k,l])=>chipHTML('g',k,l,cnt('g',s=>(s.genre||[]).includes(k)),F.g.includes(k))).join('');
+  $('fCont').innerHTML=CONTS.map(c=>chipHTML('c',c,c,cnt('c',s=>s.continent===c),F.c.includes(c))).join('');
+  $('fLang').innerHTML=Object.entries(LANGS).map(([k,l])=>chipHTML('l',k,l,cnt('l',s=>langKey(s)===k),F.l.includes(k))).join('');
+}
+function updateFound(){
+  const n=view==='map'?allStations().filter(s=>passes(s)).length:visible().length;
+  const form=n===1?'stację':(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?'stacje':'stacji';
+  $('found').textContent='Znaleziono '+n+' '+form;
+  const act=F.g.length+F.c.length+F.l.length;
+  const b=$('fBadge');b.hidden=!act;b.textContent=act;
+  $('fClear').hidden=!(act||nz($('q').value));
+}
+function onFilters(){
+  F.q=$('q').value;store.set('filters',F);
+  buildChips();render();updateFound();
+  if(view==='map')refreshMap();
+}
+$('filters').addEventListener('click',e=>{
+  const b=e.target.closest('.fchip');if(!b||b.disabled)return;
+  const g=b.dataset.fg,k=b.dataset.fk,arr=F[g],i=arr.indexOf(k);
+  if(i>=0)arr.splice(i,1);else arr.push(k);
+  onFilters();
+});
+$('fClear').onclick=()=>{F.g=[];F.c=[];F.l=[];$('q').value='';onFilters()};
+
+/* ===== globus 3D (d3, rzut ortograficzny) i płaska mapa świata ===== */
+const GEO_URL='https://cdn.jsdelivr.net/gh/johan/world.geo.json@master/countries.geo.json';
+const reduced=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
+let G=null,d3P=null,worldP=null,mapP=null,gMode=store.get('gmode','globe');
+const BCOL=['#d7263d','#f6c453','#2e9e7c','#4aa3df','#c06be0','#ff8a3d'];
+function loadD3(){
+  if(window.d3)return Promise.resolve(true);
+  if(d3P)return d3P;
+  d3P=new Promise(res=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js';
+    sc.onload=()=>res(!!window.d3);sc.onerror=()=>res(false);document.head.appendChild(sc);setTimeout(()=>res(!!window.d3),15000)})
+    .then(ok=>{if(!ok)d3P=null;return ok});
+  return d3P;
+}
+function loadWorld(){if(!worldP)worldP=fetch(GEO_URL).then(r=>r.json()).catch(()=>{worldP=null;return null});return worldP}
+function mapStations(){const by={};for(const s of allStations()){if(!s.cc||!C[s.cc]||!passes(s))continue;(by[s.cc]=by[s.cc]||[]).push(s)}return by}
+function flagImg(cc){return '<img src="'+flagUrl(cc)+'" alt="" width="24" height="18" onerror="this.style.display=\'none\'">'}
+function popupHTML(cc){
+  const c=C[cc],st=(G&&G.by[cc])||[];
+  return '<div class="pp"><div class="pph">'+flagImg(cc)+'<span>'+esc(c[0])+'</span></div>'+
+   '<div class="ppt">Godzina ('+esc(c[6])+'): <b class="lt" data-tz="'+esc(c[4])+'">'+localTime(c[4])+'</b></div>'+
+   '<p class="ppf">🎄 '+esc(c[7])+'</p>'+
+   '<ul class="ppl">'+st.map(s=>'<li class="'+(cur&&cur.key===s.key?'on':'')+'"><span>'+esc(s.name)+'<small>'+esc((s.genre||[]).map(g=>GEN[g]).filter(Boolean).join(', ')||s.sub)+'</small></span><button type="button" class="go sm" data-k="'+esc(s.key)+'">▶ Odtwórz</button></li>').join('')+'</ul></div>';
+}
+function bauble(cc,n){
+  const col=BCOL[(cc.charCodeAt(0)+cc.charCodeAt(1))%BCOL.length],c=C[cc];
+  return '<g class="gm" data-cc="'+cc+'" tabindex="0" role="button" aria-label="'+esc(c[0])+': '+n+' '+(n===1?'stacja':'stacji')+'">'+
+   '<circle class="gp" r="12"/><circle class="gh" r="17" fill="transparent"/><rect x="-3.5" y="-17" width="7" height="5" rx="1.5" fill="#d9b44a"/>'+
+   '<circle class="gb" r="12" fill="'+col+'"/><ellipse cx="-4.5" cy="-5" rx="3.6" ry="2.4" fill="#fff" opacity=".4" transform="rotate(-30 -4.5 -5)"/>'+
+   (n>1?'<text y="4" text-anchor="middle">'+n+'</text>':'')+'</g>';
+}
+function initGlobe(world){
+  /* naprawa danych: kraje zapisane „na odwrót” (np. Bermudy) zalewały całą mapę jednym kolorem */
+  const rev=p=>p.map(r=>r.slice().reverse());
+  for(const f of world.features){try{if(d3.geoArea(f)>2*Math.PI){const g=f.geometry;if(g.type==='Polygon')g.coordinates=rev(g.coordinates);else if(g.type==='MultiPolygon')g.coordinates=g.coordinates.map(rev)}}catch(e){}}
+  const el=$('map');
+  el.innerHTML='<svg class="gsv" role="img" aria-label="Globus ze świątecznymi stacjami. Przeciągnij, żeby obrócić.">'+
+   '<defs><radialGradient id="gOcean" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#1f6a80"/><stop offset=".7" stop-color="#0d3748"/><stop offset="1" stop-color="#061c26"/></radialGradient>'+
+   '<radialGradient id="gGlow"><stop offset=".86" stop-color="#9fe3ff" stop-opacity=".45"/><stop offset="1" stop-color="#9fe3ff" stop-opacity="0"/></radialGradient>'+
+   '<radialGradient id="gShade" cx="36%" cy="30%" r="78%"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>'+
+   '<radialGradient id="gOceanF" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#1f6a80"/><stop offset=".65" stop-color="#0e3a4c"/><stop offset="1" stop-color="#071f2a"/></radialGradient>'+
+   '<radialGradient id="gVig" cx="50%" cy="50%" r="60%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient>'+
+   '<linearGradient id="gLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a9a72"/><stop offset=".55" stop-color="#2c6c52"/><stop offset="1" stop-color="#1a4b39"/></linearGradient>'+
+   '<linearGradient id="gHas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d27a"/><stop offset=".55" stop-color="#cfa548"/><stop offset="1" stop-color="#9c7629"/></linearGradient></defs>'+
+   '<g class="g-world"><circle class="g-glow"/><path class="g-sph"/><path class="g-grat"/><g class="g-ctry"></g><path class="g-shade"/></g><g class="g-mk"></g></svg>';
+  const svg=d3.select(el).select('svg');
+  G={el,svg,world,rot:[-15,-38,0],k:1,t:d3.zoomIdentity,last:{x:0,y:0,k:1},by:{},have:new Set(),sel:null,idle:Date.now(),w:0,h:0,base:200,mk:[]};
+  G.ctry=svg.select('.g-ctry').selectAll('path').data(world.features).join('path').attr('class','g-c');
+  G.zoom=d3.zoom().scaleExtent([1,9])
+    .on('start',()=>{G.drag=true;G.idle=Date.now()})
+    .on('zoom',onZoom)
+    .on('end',()=>{G.drag=false;G.idle=Date.now()});
+  svg.call(G.zoom).on('dblclick.zoom',null);
+  const mk=el.querySelector('.g-mk');
+  mk.addEventListener('click',e=>{const g=e.target.closest('.gm');if(g){e.stopPropagation();openPop(g.dataset.cc)}});
+  mk.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.gm');if(g){e.preventDefault();openPop(g.dataset.cc)}}});
+  mk.addEventListener('pointerdown',e=>{if(e.target.closest('.gm'))e.stopPropagation()});
+  mk.addEventListener('mousedown',e=>{if(e.target.closest('.gm'))e.stopPropagation()});
+  mk.addEventListener('touchstart',e=>{if(e.target.closest('.gm'))e.stopPropagation()},{passive:true});
+  G.ro=new ResizeObserver(()=>gResize());G.ro.observe(el);
+  applyMode();refreshMap();
+  (function tick(){requestAnimationFrame(tick);
+    if(!G||$('mapView').hidden||document.hidden)return;
+    if(gMode==='globe'&&!reduced&&!G.drag&&!G.flying&&!G.sel&&Date.now()-G.idle>4000){G.rot[0]+=0.07;draw()}
+  })();
+}
+function onZoom(e){
+  const t=e.transform;
+  if(gMode==='flat'){G.t=t;G.k=t.k}
+  else if(Math.abs(t.k-G.last.k)>1e-6)G.k=t.k;
+  else if(e.sourceEvent){const s=(180/Math.PI)/(G.base*G.k);G.rot[0]+=(t.x-G.last.x)*s;G.rot[1]=Math.max(-85,Math.min(85,G.rot[1]-(t.y-G.last.y)*s))}
+  G.last={x:t.x,y:t.y,k:t.k};G.idle=Date.now();draw();
+}
+function proj(){
+  if(gMode==='flat')return d3.geoNaturalEarth1().fitExtent([[6,6],[G.w-6,G.h-6]],{type:'Sphere'});
+  G.base=Math.min(G.w,G.h)/2*0.86;
+  return d3.geoOrthographic().rotate(G.rot).scale(G.base*G.k).translate([G.w/2,G.h/2]).clipAngle(90).precision(.6);
+}
+function gResize(){if(!G)return;G.w=G.el.clientWidth;G.h=G.el.clientHeight;G.flatKey='';if(gMode==='flat')G.zoom.translateExtent([[0,0],[G.w,G.h]]);draw()}
+function draw(){
+  if(!G||!G.w||!G.h)return;
+  const flat=gMode==='flat',p=proj(),path=d3.geoPath(p),s=G.svg;G.p=p;
+  const W=s.select('.g-world');
+  const key=G.w+'x'+G.h;
+  if(!flat||G.flatKey!==key){
+    s.select('.g-sph').attr('d',path({type:'Sphere'}));
+    s.select('.g-grat').attr('d',path(d3.geoGraticule10()));
+    G.ctry.attr('d',path);
+    s.select('.g-shade').attr('d',path({type:'Sphere'}));
+    s.select('.g-glow').attr('cx',G.w/2).attr('cy',G.h/2).attr('r',flat?0:G.base*G.k*1.1);
+    if(flat)G.flatKey=key;
+  }
+  W.attr('transform',flat?G.t.toString():null);
+  const front=[-G.rot[0],-G.rot[1]];
+  for(const el of G.mk){
+    const c=C[el.dataset.cc],ll=[c[3],c[2]];
+    let vis=true,pt=p(ll);
+    if(!flat)vis=d3.geoDistance(ll,front)<Math.PI/2-0.04;
+    else pt=G.t.apply(pt);
+    if(!pt||!vis){el.setAttribute('display','none');continue}
+    el.removeAttribute('display');el.setAttribute('transform','translate('+pt[0].toFixed(1)+' '+pt[1].toFixed(1)+')');
+  }
+}
+function refreshMap(){
+  if(!G)return;
+  G.by=mapStations();
+  G.have=new Set(Object.keys(G.by).map(cc=>C[cc][5]));
+  G.ctry.classed('has',d=>G.have.has(d.id));
+  const mk=G.el.querySelector('.g-mk');
+  mk.innerHTML=Object.keys(G.by).sort((a,b)=>C[b][2]-C[a][2]).map(cc=>bauble(cc,G.by[cc].length)).join('');
+  G.mk=[...mk.querySelectorAll('.gm')];
+  if(G.sel&&!G.by[G.sel])closePop();else if(G.sel)fillPop();
+  mapPulse();draw();
+}
+function mapPulse(){
+  if(!G)return;
+  for(const el of G.mk){el.classList.toggle('on',!!(cur&&cur.cc===el.dataset.cc));el.classList.toggle('sel',G.sel===el.dataset.cc)}
+  if(G.sel)fillPop();
+}
+function fillPop(){$('gpop').innerHTML='<button type="button" class="gx" aria-label="Zamknij">✕</button>'+popupHTML(G.sel)}
+function openPop(cc){if(!G||!G.by[cc])return;G.sel=cc;$('gpop').hidden=false;fillPop();mapPulse()}
+function closePop(){if(G)G.sel=null;$('gpop').hidden=true;mapPulse();if(G)G.idle=Date.now()}
+$('gpop').addEventListener('click',e=>{
+  if(e.target.closest('.gx')){closePop();return}
+  const b=e.target.closest('[data-k]');if(!b)return;const s=findStation(b.dataset.k);if(s)play(s);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&G&&G.sel&&!fireOn)closePop()});
+function flyTo(cc,cb){
+  const c=C[cc];if(!G||!c){cb&&cb();return}
+  const dur=reduced?0:2000;
+  if(gMode==='flat'){
+    const pt=G.p([c[3],c[2]]),k=['US','CA','AU','MX'].includes(cc)?2.5:3.5;
+    const t=d3.zoomIdentity.translate(G.w/2-pt[0]*k,G.h/2-pt[1]*k).scale(k);
+    G.svg.transition().duration(dur).call(G.zoom.transform,t).on('end',()=>cb&&cb());
+    if(!dur)cb&&cb();
+    return;
+  }
+  const r0=G.rot.slice(),r1=[-c[3],-c[2]*0.9,0];
+  r1[0]=r0[0]+((((r1[0]-r0[0])%360)+540)%360-180);
+  const k0=G.k,k1=['US','CA','AU','MX'].includes(cc)?Math.max(k0,1.8):Math.max(k0,2.6),ir=d3.interpolate(r0,r1),t0=performance.now();
+  G.flying=true;
+  (function step(now){
+    const u=dur?Math.min(1,(now-t0)/dur):1,e=d3.easeCubicInOut(u);
+    G.rot=ir(e);G.svg.call(G.zoom.transform,d3.zoomIdentity.scale(k0+(k1-k0)*e));draw();
+    if(u<1)requestAnimationFrame(step);else{G.flying=false;G.idle=Date.now();cb&&cb()}
+  })(t0);
+}
+function applyMode(){
+  if(!G)return;
+  $('map').classList.toggle('flat',gMode==='flat');
+  $('gMode').textContent=gMode==='flat'?'🌍 Globus':'🗺 Płaska mapa';
+  G.zoom.translateExtent(gMode==='flat'?[[0,0],[G.el.clientWidth||1,G.el.clientHeight||1]]:[[-1e9,-1e9],[1e9,1e9]]);
+  G.k=1;G.t=d3.zoomIdentity;G.last={x:0,y:0,k:1};G.flatKey='';
+  G.svg.call(G.zoom.transform,d3.zoomIdentity);
+  gResize();
+}
+$('gMode').onclick=()=>{gMode=gMode==='flat'?'globe':'flat';store.set('gmode',gMode);applyMode()};
+$('gIn').onclick=()=>{if(G)G.svg.transition().duration(300).call(G.zoom.scaleBy,1.6)};
+$('gOut').onclick=()=>{if(G)G.svg.transition().duration(300).call(G.zoom.scaleBy,1/1.6)};
+$('gReset').onclick=()=>{if(!G)return;G.rot=[-15,-38,0];applyMode()};
+function ensureMap(){
+  if(G)return Promise.resolve(true);
+  if(mapP)return mapP;
+  const msg=$('mapMsg');msg.hidden=false;msg.textContent='Wczytuję globus…';
+  mapP=Promise.all([loadD3(),loadWorld()]).then(([ok,w])=>{
+    if(!ok||!w||!w.features){msg.textContent='Nie udało się wczytać globusa. Sprawdź internet i odśwież stronę.';mapP=null;return false}
+    msg.hidden=true;initGlobe(w);return true;
+  });
+  return mapP;
+}
+function setView(v){
+  view=v;store.set('view',v);
+  document.querySelectorAll('.segb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  const m=v==='map';
+  $('mapView').hidden=!m;$('grid').hidden=m;$('msg').hidden=m;document.querySelector('.tabs').hidden=m;
+  updateFound();
+  if(m)return ensureMap().then(ok=>{if(ok){gResize();refreshMap()}return ok});
+  return Promise.resolve(false);
+}
+document.querySelectorAll('.segb').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+setInterval(()=>document.querySelectorAll('.lt').forEach(e=>{e.textContent=localTime(e.dataset.tz)}),1000);
+let toastT=null;
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{e.hidden=true},4200)}
+let spinning=false;
+function tickSound(f,len){
+  if(!vizCtx||vizCtx.state!=='running')return;
+  try{const t=vizCtx.currentTime,o=vizCtx.createOscillator(),g=vizCtx.createGain();o.type='triangle';o.frequency.value=f||1400;
+    g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+(len||.05));o.connect(g);g.connect(vizCtx.destination);o.start(t);o.stop(t+(len||.05)+.02)}catch(e){}
+}
+/* globus: kilka pełnych obrotów, które zwalniają i zatrzymują się nad wylosowanym krajem */
+function spinGlobe(cc){return new Promise(res=>{
+  const c=C[cc],big=['US','CA','AU','MX'].includes(cc),dur=reduced?0:3800,r0=G.rot.slice();
+  const d=((((-c[3])-r0[0])%360)+360)%360;
+  const r1=[r0[0]+d+720,-c[2]*.9];
+  const k0=G.k,k1=big?1.8:2.6,t0=performance.now();let lastTick=0;
+  G.flying=true;
+  (function step(now){
+    const u=dur?Math.min(1,(now-t0)/dur):1,eo=1-Math.pow(1-u,4),eio=d3.easeCubicInOut(u);
+    G.rot=[r0[0]+(r1[0]-r0[0])*eo,r0[1]+(r1[1]-r0[1])*eio,0];
+    const k=u<.45?k0+(1-k0)*d3.easeCubicOut(u/.45):1+(k1-1)*d3.easeCubicInOut((u-.45)/.55);
+    G.svg.call(G.zoom.transform,d3.zoomIdentity.scale(k));draw();
+    const seg=Math.floor(G.rot[0]/30);if(seg!==lastTick){lastTick=seg;if(u<.97)tickSound(900,.03)}
+    if(u<1)requestAnimationFrame(step);else{G.flying=false;G.idle=Date.now();res()}
+  })(t0);
+})}
+/* płaska mapa: podświetlanie kolejnych stacji jak w ruletce, aż trafi na wylosowaną */
+function roulette(cc){return new Promise(res=>{
+  G.svg.call(G.zoom.transform,d3.zoomIdentity);draw();
+  const els=G.mk.filter(e=>e.getAttribute('display')!=='none'),target=G.mk.find(e=>e.dataset.cc===cc);
+  if(reduced||els.length<2||!target){flyTo(cc,res);return}
+  const steps=20+Math.floor(Math.random()*4);let i=0,delay=55,prev=null;
+  const tick=()=>{
+    if(prev)prev.classList.remove('roul');
+    let el;if(i===steps-1)el=target;else{do{el=els[Math.floor(Math.random()*els.length)]}while(el===prev&&els.length>1)}
+    el.classList.add('roul');prev=el;i++;tickSound(i===steps?1760:1200,.04);
+    if(i<steps){delay*=1.095;setTimeout(tick,delay)}
+    else{el.classList.add('win');setTimeout(()=>{el.classList.remove('roul','win');flyTo(cc,res)},700)}
+  };
+  tick();
+})}
+async function spin(){
+  if(spinning)return;
+  const st=allStations().filter(s=>C[s.cc]&&passes(s));
+  if(!st.length){toast('Brak stacji do wylosowania. Wyczyść filtry.');return}
+  spinning=true;$('spin').disabled=true;ensureCtx();
+  const ccs=[...new Set(st.map(s=>s.cc))],cc=ccs[Math.floor(Math.random()*ccs.length)];
+  const pool=st.filter(s=>s.cc===cc),s=pool[Math.floor(Math.random()*pool.length)];
+  try{
+    const ok=await setView('map');
+    if(ok&&G){closePop();toast(gMode==='globe'?'🎲 Kręcę globusem…':'🎲 Losuję stację…');
+      $('mapView').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+      if(gMode==='globe')await spinGlobe(cc);else await roulette(cc);
+    }
+    play(s);toast('🎲 '+C[cc][0]+': '+s.name);if(G)openPop(cc);
+  }finally{spinning=false;$('spin').disabled=false}
+}
+$('spin').onclick=spin;
+
+
+$('alt').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){const s=findStation(b.dataset.k);if(s)play(s)}});
+
+/* start: przywrócenie zapamiętanych filtrów i widoku */
+$('q').value=F.q||'';
+$('filters').open=innerWidth>=700||!!(F.g.length+F.c.length+F.l.length);
+
+let fireOn=false,fireMode=store.get('fireMode','fire'),fireRaf=0,idleT=null,fsIn=false,embers=[],fflakes=[];
+/* ===== Web Audio: analiza dźwięku dla choinki (tylko gdy stacja na to pozwala, CORS) ===== */
+function ensureCtx(){
+  if(vizCtx){if(vizCtx.state==='suspended'){try{vizCtx.resume().catch(()=>{})}catch(e){}}return vizCtx}
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+  try{
+    vizCtx=new AC();analyser=vizCtx.createAnalyser();analyser.fftSize=128;analyser.smoothingTimeConstant=.72;
+    freq=new Uint8Array(analyser.frequencyBinCount);
+    const src=vizCtx.createMediaElementSource(A2);src.connect(analyser);analyser.connect(vizCtx.destination);
+    if(vizCtx.state==='suspended')vizCtx.resume().catch(()=>{});
+  }catch(e){vizCtx=null;analyser=null}
+  return vizCtx;
+}
+async function corsOK(u){
+  if(u in corsCache)return corsCache[u];
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),3500);let ok=false;
+  try{const r=await fetch(u,{mode:'cors',cache:'no-store',signal:ctl.signal});ok=r.ok&&(r.type==='cors'||r.type==='basic');try{ctl.abort()}catch(e){}}catch(e){ok=false}
+  clearTimeout(tm);return corsCache[u]=ok;
+}
+
+/* ===== choinka ===== */
+const TREE={lights:[],slots:[],core:[],halo:[]};
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* warstwy gałęzi: [czubek y, dół y, połowa szerokości, liczba „zębów” na dolnej krawędzi] */
+const TL=[[24,70,30,3],[42,98,44,4],[62,128,58,5],[84,160,72,6],[108,192,86,7],[134,224,100,8]];
+function treeW(y){let w=0;for(const [a,b,hw] of TL)if(y>=a&&y<=b)w=Math.max(w,hw*(y-a)/(b-a));return w}
+const LCOL=['#ffd54a','#ff4d6d','#5ad1ff','#7dff9a','#fff4c2','#ff9a3d'];
+const BBCOL=['#d7263d','#f6c453','#4aa3df','#c06be0','#2e9e7c','#ff8a3d','#e8e8f0','#ff4d8d'];
+const bbCol=d=>BBCOL[(d*3)%BBCOL.length];
+function shade(hex,amt){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=amt<0?0:255,p=Math.abs(amt);r=Math.round(r+(t-r)*p);g=Math.round(g+(t-g)*p);b=Math.round(b+(t-b)*p);return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
+function buildTree(){
+  const R=rng(2412),CX=120,f=n=>(+n).toFixed(1);
+  /* kształt warstw: miękkie boki i postrzępiona dolna krawędź z opadającymi końcówkami gałęzi */
+  const layers=TL.map(([ya,yb,w,n])=>{
+    const tips=[];
+    for(let k=0;k<=n;k++){const edge=k===0||k===n,j=(R()-.5)*2.6;tips.push({x:CX-w+k*2*w/n+(edge?0:j*.7),y:edge?yb-3:yb+3.5+Math.abs(j)*.8,edge})}
+    let d='M'+CX+' '+ya+' Q'+f(CX-w*.4)+' '+f(ya+(yb-ya)*.6)+' '+f(tips[0].x)+' '+f(tips[0].y);
+    for(let k=0;k<n;k++){const a=tips[k],b=tips[k+1];d+=' Q'+f((a.x+b.x)/2+(R()-.5)*2)+' '+f(Math.min(a.y,b.y)-6.5-R()*1.5)+' '+f(b.x)+' '+f(b.y)}
+    d+=' Q'+f(CX+w*.4)+' '+f(ya+(yb-ya)*.6)+' '+CX+' '+ya+'Z';
+    return {ya,yb,w,n,tips,d};
+  });
+  /* lampki na łukach girland */
+  const L=[],cables=[],GY=[50,78,108,140,172,204],GN=[3,5,6,7,8,9];
+  GY.forEach((y0,gi)=>{
+    const y1=y0+12,P0=[CX-treeW(y0)*.92,y0],P2=[CX+treeW(y1)*.92,y1],C=[CX,(y0+y1)/2+17];
+    cables.push('M'+f(P0[0])+' '+f(P0[1])+' Q'+f(C[0])+' '+f(C[1])+' '+f(P2[0])+' '+f(P2[1]));
+    const n=GN[gi];
+    for(let k=0;k<n;k++){const t=.1+.8*(n===1?.5:k/(n-1)),u=1-t;
+      const x=u*u*P0[0]+2*u*t*C[0]+t*t*P2[0],y=u*u*P0[1]+2*u*t*C[1]+t*t*P2[1];
+      L.push({x,y:y+2.8,cx:x,cy:y,c:LCOL[(k*2+gi)%LCOL.length],ci:(k*2+gi)%LCOL.length,ph:k*1.7+gi*2.3})}
+  });
+  /* sloty na bombki: końcówki gałęzi (bez tych, które wypadłyby na koszu) */
+  const S=[];
+  layers.forEach((Ly,li)=>{if(li===0)return;Ly.tips.forEach((tp,k)=>{
+    if(tp.edge&&li<3)return;
+    if(li===5&&Math.abs(tp.x-CX)<36)return;
+    S.push({x:tp.x+(tp.edge?(tp.x<CX?3:-3):0),y:tp.y+(tp.edge?9:10)})})});
+  const R2=rng(1225);for(let i=S.length-1;i>0;i--){const j=Math.floor(R2()*(i+1));[S[i],S[j]]=[S[j],S[i]]}
+  TREE.lights=L;TREE.slots=S.slice(0,24);
+  /* definicje: gradienty gałęzi, poświaty lampek, bombki, gwiazda */
+  let defs='<defs>'+
+   '<linearGradient id="tLG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a9a6a"/><stop offset=".45" stop-color="#26694a"/><stop offset="1" stop-color="#0e3a29"/></linearGradient>'+
+   '<linearGradient id="tVS" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#03140c" stop-opacity="0"/><stop offset="1" stop-color="#03140c" stop-opacity=".45"/></linearGradient>'+
+   '<filter id="tBlur" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>'+
+   '<linearGradient id="tTrunk" x1="0" x2="1"><stop offset="0" stop-color="#7a4523"/><stop offset="1" stop-color="#3e220f"/></linearGradient>'+
+   '<linearGradient id="tBasket" x1="0" x2="1"><stop offset="0" stop-color="#c08a4a"/><stop offset=".5" stop-color="#9a6531"/><stop offset="1" stop-color="#6b3f1b"/></linearGradient>'+
+   '<radialGradient id="tFloor"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'+
+   '<linearGradient id="tStar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4b8"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#c78d1e"/></linearGradient>'+
+   '<radialGradient id="tGlow"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".85"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>'+
+   LCOL.map((c,i)=>'<radialGradient id="lg'+i+'"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".18" stop-color="'+c+'" stop-opacity="1"/><stop offset=".5" stop-color="'+c+'" stop-opacity=".5"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>').join('')+
+   BBCOL.map((c,i)=>'<radialGradient id="bbg'+i+'" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="'+shade(c,.55)+'"/><stop offset=".5" stop-color="'+c+'"/><stop offset="1" stop-color="'+shade(c,-.55)+'"/></radialGradient>').join('')+
+   '</defs>';
+  let h=defs+'<ellipse cx="120" cy="271" rx="110" ry="10" fill="url(#tFloor)"/>';
+  /* pień i wiklinowy kosz */
+  h+='<rect x="113" y="212" width="14" height="22" rx="2" fill="url(#tTrunk)"/>'+
+   '<path d="M90 231 L150 231 L144 259 Q120 263 96 259Z" fill="url(#tBasket)"/>'+
+   '<g stroke="#5a3414" stroke-width="1.1" opacity=".55" fill="none"><path d="M92 240 Q120 243 148 240"/><path d="M94 250 Q120 253 146 250"/>'+
+   [0,1,2,3,4,5,6].map(i=>{const x=98+i*7.4;return '<path d="M'+f(x)+' 233 l1.2 6M'+f(x+3.7)+' 242 l1 7M'+f(x)+' 251 l.9 6"/>'}).join('')+'</g>'+
+   '<rect x="86" y="227" width="68" height="7" rx="3.5" fill="#c99456" stroke="#6b3f1b" stroke-width="1"/>'+
+   '<path d="M92 244 L148 244 L147 248 L93 248Z" fill="#c62a3f"/>';
+  /* warstwy od dołu do góry: cień rzucony na niższą warstwę, gradient, faktura igieł, czapy śniegu */
+  for(let li=layers.length-1;li>=0;li--){
+    const Ly=layers[li];
+    if(li<layers.length-1)h+='<path d="'+Ly.d+'" transform="translate(0 4)" fill="#03140c" opacity=".5" filter="url(#tBlur)"/>';
+    h+='<path d="'+Ly.d+'" fill="url(#tLG)"/><path d="'+Ly.d+'" fill="url(#tVS)"/>';
+    h+='<g stroke="#8fdcab" stroke-width=".7" stroke-linecap="round" opacity=".3" fill="none">'+Ly.tips.filter(t=>!t.edge).map(t=>'<path d="M'+f(t.x)+' '+f(t.y-4)+' l-2.6 2.6M'+f(t.x)+' '+f(t.y-4)+' l2.6 2.6M'+f(t.x-5)+' '+f(t.y-5)+' l-1.8 1.4M'+f(t.x+5)+' '+f(t.y-5)+' l1.8 1.4"/>').join('')+'</g>';
+    for(let k=0;k<Ly.n;k++){
+      if((k+li)%2)continue;
+      const A=Ly.tips[k],B=Ly.tips[k+1],cyc=Math.min(A.y,B.y)-7.2;
+      const x=(A.x+B.x)/2+(R()-.5)*2,y=.25*A.y+.5*cyc+.25*B.y-1.2;
+      const w=(B.x-A.x)*(.58+R()*.14),hh=3.4+R()*1.3;
+      const blob='M'+f(-w/2)+' .8 C'+f(-w/2)+' '+f(-hh)+' '+f(-w*.22)+' '+f(-hh*1.25)+' 0 '+f(-hh*.85)+' C'+f(w*.22)+' '+f(-hh*1.3)+' '+f(w/2)+' '+f(-hh*.95)+' '+f(w/2)+' .8 C'+f(w*.32)+' 2.4 '+f(w*.12)+' .9 0 1.9 C'+f(-w*.12)+' .9 '+f(-w*.32)+' 2.4 '+f(-w/2)+' .8Z';
+      h+='<g transform="translate('+f(x)+' '+f(y)+')"><path d="'+blob+'" fill="#a9c9e2" transform="translate(0 1.3)"/><path d="'+blob+'" fill="#f4fbff"/><path d="M'+f(-w*.3)+' '+f(-hh*.7)+' q'+f(w*.15)+' '+f(-hh*.35)+' '+f(w*.3)+' 0" stroke="#fff" stroke-width=".8" fill="none" opacity=".9"/></g>';
+    }
+  }
+  /* girlandy: cienki kabel + żarówki z poświatą */
+  h+='<g fill="none" stroke="#1d241c" stroke-width="1" opacity=".85">'+cables.map(d=>'<path d="'+d+'"/>').join('')+'</g>';
+  h+='<g id="tBaubles"></g>';
+  h+='<g>'+L.map(p=>'<circle class="lh" cx="'+f(p.x)+'" cy="'+f(p.y)+'" r="6" fill="url(#lg'+p.ci+')" opacity=".2"/>').join('')+'</g>';
+  h+='<g>'+L.map(p=>'<rect x="'+f(p.cx-1.2)+'" y="'+f(p.cy-.4)+'" width="2.4" height="1.7" rx=".4" fill="#2a2a22"/>').join('')+
+     L.map(p=>'<ellipse class="lc" cx="'+f(p.x)+'" cy="'+f(p.y)+'" rx="2.6" ry="3.4" fill="'+p.c+'" stroke="'+shade(p.c,.5)+'" stroke-width=".5"/>').join('')+
+     L.map(p=>'<ellipse cx="'+f(p.x-.8)+'" cy="'+f(p.y-1)+'" rx=".8" ry="1.2" fill="#fff" opacity=".75" pointer-events="none"/>').join('')+'</g>';
+  /* gwiazda z pulsującą poświatą */
+  const star=[...Array(10)].map((_,i)=>{const r=i%2?5:12.5,a=-Math.PI/2+i*Math.PI/5;return f(120+r*Math.cos(a))+','+f(14+r*Math.sin(a))}).join(' ');
+  h+='<circle class="tglow" cx="120" cy="14" r="19" fill="url(#tGlow)"/><polygon class="tstar" points="'+star+'" fill="url(#tStar)" stroke="#fff3c4" stroke-width=".9" stroke-linejoin="round"/>';
+  /* prezenty */
+  const gift=(x,y,w,hh,col,rib,lid)=>{
+    const lx=x-2,lh=Math.min(8,hh*.25),cx0=x+w/2;
+    return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="2" fill="'+col+'"/>'+
+     '<rect x="'+(x+w*.55)+'" y="'+y+'" width="'+(w*.45)+'" height="'+hh+'" rx="2" fill="#000" opacity=".18"/>'+
+     '<rect x="'+lx+'" y="'+(y-lh+2)+'" width="'+(w+4)+'" height="'+lh+'" rx="1.5" fill="'+lid+'"/>'+
+     '<rect x="'+(cx0-2.5)+'" y="'+(y-lh+2)+'" width="5" height="'+(hh+lh-2)+'" fill="'+rib+'"/>'+
+     '<g fill="'+rib+'" stroke="#0003" stroke-width=".6"><ellipse cx="'+(cx0-5)+'" cy="'+(y-lh)+'" rx="5.5" ry="3.2" transform="rotate(-25 '+(cx0-5)+' '+(y-lh)+')"/><ellipse cx="'+(cx0+5)+'" cy="'+(y-lh)+'" rx="5.5" ry="3.2" transform="rotate(25 '+(cx0+5)+' '+(y-lh)+')"/><circle cx="'+cx0+'" cy="'+(y-lh+1)+'" r="2.3"/></g>';
+  };
+  h+=gift(42,240,36,30,'#c62a3f','#f6c453','#a51d31')+gift(160,248,30,22,'#e0a93a','#c62a3f','#c08a2a')+gift(76,256,22,16,'#3f86c4','#f4fbff','#2f6ea6');
+  $('tree').innerHTML=h;
+  TREE.halo=[...$('tree').querySelectorAll('.lh')];TREE.core=[...$('tree').querySelectorAll('.lc')];
+  renderBaubles();
+}
+function renderBaubles(newDay){
+  $('tBaubles').innerHTML=openedDays().map(d=>{const p=TREE.slots[(d-1)%TREE.slots.length];if(!p)return '';
+    const ci=(d*3)%BBCOL.length;
+    return '<g transform="translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+')"><g class="bb'+(d===newDay?' new':'')+'"><title>Bombka z '+d+' grudnia</title>'+
+      '<line x1="0" y1="-12" x2="0" y2="-8.5" stroke="#e8d9a8" stroke-width=".7"/>'+
+      '<rect x="-2.2" y="-9.3" width="4.4" height="3" rx=".8" fill="#d9b44a" stroke="#8a6a1e" stroke-width=".4"/>'+
+      '<circle r="6.6" fill="url(#bbg'+ci+')"/>'+
+      '<ellipse cx="-2.4" cy="-2.6" rx="2" ry="1.3" fill="#fff" opacity=".85" transform="rotate(-35 -2.4 -2.6)"/><circle cx="2.6" cy="2.8" r=".7" fill="#fff" opacity=".5"/></g></g>'}).join('');
+}
+let treeCap='';
+function treeTick(t){
+  requestAnimationFrame(treeTick);
+  if(document.hidden||!TREE.core.length)return;
+  if(t-(treeTick.l||0)<33)return;treeTick.l=t;
+  const playing=!!(cur&&!audio.paused&&live);
+  let data=null;
+  if(playing&&analyser&&audio===A2){analyser.getByteFrequencyData(freq);let s=0,mx=0;for(let i=0;i<freq.length;i++){s+=freq[i];if(freq[i]>mx)mx=freq[i]}if(s>0){data=freq;treeTick.pk=Math.max((treeTick.pk||80)*.996,mx,40)}}
+  for(let i=0;i<TREE.core.length;i++){
+    const L=TREE.lights[i];let v;
+    if(data){const bin=1+((i*7)%Math.min(44,data.length-1));v=Math.pow(data[bin]/treeTick.pk,1.6)*1.15}
+    else if(playing)v=.5+.3*Math.sin(t/650+L.ph)+.2*Math.sin(t/240+L.ph*2.1);
+    else v=.32+.1*Math.sin(t/1600+L.ph);
+    v=Math.max(.1,Math.min(1,v));
+    TREE.core[i].setAttribute('opacity',(.35+.65*v).toFixed(2));
+    TREE.halo[i].setAttribute('opacity',(v*.55).toFixed(2));TREE.halo[i].setAttribute('r',(3.5+v*6).toFixed(1));
+  }
+  const m=data?'a':playing?'p':'s';
+  if(m!==treeCap){treeCap=m;$('treeCap').textContent=m==='a'?'Lampki migają w rytm muzyki 🎶':m==='p'?'Ta stacja nie pozwala „podsłuchać” dźwięku, więc lampki migają po swojemu ✨':'Włącz radio, a lampki zatańczą'}
+}
+
+/* ===== kalendarz adwentowy ===== */
+const HITS=[['Wham!','Last Christmas'],['Mariah Carey','All I Want for Christmas Is You'],['Shakin\' Stevens','Merry Christmas Everyone'],['Chris Rea','Driving Home for Christmas'],
+ ['Michael Bublé','It\'s Beginning to Look a Lot Like Christmas'],['Band Aid','Do They Know It\'s Christmas'],['Brenda Lee','Rockin\' Around the Christmas Tree'],['Bobby Helms','Jingle Bell Rock'],
+ ['José Feliciano','Feliz Navidad'],['Boney M.','Mary\'s Boy Child'],['Paul McCartney','Wonderful Christmastime'],['Dean Martin','Let It Snow'],
+ ['Frank Sinatra','Have Yourself a Merry Little Christmas'],['Bing Crosby','White Christmas'],['Kelly Clarkson','Underneath the Tree'],['Ariana Grande','Santa Tell Me'],
+ ['Andy Williams','It\'s the Most Wonderful Time of the Year'],['Elton John','Step into Christmas'],['Slade','Merry Xmas Everybody'],['The Pogues','Fairytale of New York'],
+ ['Czerwone Gitary','Jest taki dzień'],['Skaldowie','Z kopyta kulig rwie'],['Golec uOrkiestra','Pójdźmy wszyscy do stajenki'],['Krzysztof Kiljański','Cicha noc']];
+function seasonYear(){const n=new Date();return n.getMonth()===0?n.getFullYear()-1:n.getFullYear()}
+function openedDays(){return store.get('advent'+seasonYear(),[])}
+function dayState(d){const n=new Date(),m=n.getMonth();if(m===0)return 'avail';if(m!==11)return 'locked';return d<=n.getDate()?'avail':'locked'}
+const DOOR_ORDER=(()=>{const R=rng(1224),a=[...Array(24)].map((_,i)=>i+1);for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a})();
+function renderAdvent(){
+  const op=openedDays(),n=new Date(),m=n.getMonth();
+  $('aGrid').innerHTML=DOOR_ORDER.map(d=>{const o=op.includes(d),st=dayState(d),today=m===11&&n.getDate()===d;
+    return '<button type="button" class="door'+(o?' open':st==='locked'?' locked':'')+(today&&!o?' today':'')+'" data-d="'+d+'" style="--c:'+bbCol(d)+'" aria-label="'+d+' grudnia'+(o?', otwarte':st==='locked'?', jeszcze zamknięte':', do otwarcia')+'">'+d+'</button>'}).join('');
+  $('aMsg').textContent=(m===11||m===0)?'Codziennie otwórz jedno okienko. Dostaniesz nową bombkę na choinkę i świąteczny przebój, który właśnie leci w radiu. Otwarte: '+op.length+' z 24.':'Kalendarz ruszy 1 grudnia.';
+}
+const isXmasItem=i=>/^(pl:|soma:)/.test(itemKey(i))||XMAS_RMF.includes(i.rmfId)||/swieta|koled|christ|xmas|natal|noel|navidad|weihnacht/.test(nz(i.station));
+function openDoor(d,btn){
+  if(dayState(d)==='locked'){btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake');toast(new Date().getMonth()===11?'To okienko otworzysz '+d+' grudnia.':'Kalendarz ruszy 1 grudnia.');return}
+  const op=openedDays();let fresh=false;
+  if(!op.includes(d)){op.push(d);store.set('advent'+seasonYear(),op);fresh=true}
+  renderAdvent();renderBaubles(fresh?d:0);showDay(d,fresh);
+}
+async function showDay(d,fresh){
+  const out=$('aOut');out.hidden=false;out._item=null;out._hit=HITS[d-1];
+  out.innerHTML='<b>'+d+' grudnia</b>'+(fresh?': nowa bombka zawisła na choince! 🎄':'')+'<div class="ahit">Szukam świątecznego przeboju, który właśnie leci…</div>';
+  await ensureFeed(false);
+  const box=out.querySelector('.ahit');if(!box)return;
+  const xs=feed.filter(i=>i.kind==='now'&&isXmasItem(i));
+  if(xs.length){
+    const R=rng(d*97+new Date().getHours()),i=xs[Math.floor(R()*xs.length)];out._item=i;
+    box.innerHTML='Przebój dnia, który <b>właśnie leci</b> w '+esc(i.station)+':<div class="ahs">🎵 '+esc(i.text)+'</div>'+(itemPlayable(i)?'<div class="row"><button type="button" class="go" data-a="play">▶ Słuchaj teraz</button></div>':'');
+  }else{
+    const h=HITS[d-1];
+    box.innerHTML='Przebój dnia:<div class="ahs">🎵 '+esc(h[0]+' – '+h[1])+'</div>Teraz żadne radio go nie gra, ale mogę dać Ci znać, kiedy poleci.<div class="row"><button type="button" class="go" data-a="watch">🔔 Powiadom mnie</button><button type="button" class="go" data-a="find">🔎 Gdzie leci ten wykonawca</button></div>';
+  }
+}
+$('aGrid').addEventListener('click',e=>{const b=e.target.closest('.door');if(b)openDoor(+b.dataset.d,b)});
+$('aOut').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const out=$('aOut');
+  if(b.dataset.a==='play'&&out._item)playItem(out._item);
+  if(b.dataset.a==='watch')addWatch(out._hit[1]);
+  if(b.dataset.a==='find'){$('np').value=out._hit[0];npGo(true);$('np').scrollIntoView({behavior:'smooth',block:'center'})}
+});
+
+/* ===== odliczanie do Wigilii (24 grudnia, 00:00) ===== */
+function target(){const n=new Date(),y=n.getFullYear(),s=new Date(y,11,24),e=new Date(y,11,27);if(n>=s&&n<e)return null;return n<s?s:new Date(y+1,11,24)}
+const plural=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?b:c;
+function parts(ms){ms=Math.max(0,ms);return{d:Math.floor(ms/864e5),h:Math.floor(ms%864e5/36e5),m:Math.floor(ms%36e5/6e4),s:Math.floor(ms%6e4/1e3),ms:Math.floor(ms%1e3)}}
+function countdown(){
+  const t=target();
+  if(!t){$('count').innerHTML='<b>Wesołych Świąt! 🎄</b>';return}
+  const p=parts(t-Date.now());
+  $('count').innerHTML='Do Wigilii: <b>'+p.d+'</b> '+plural(p.d,'dzień','dni','dni')+', <b>'+p.h+'</b> godz., <b>'+p.m+'</b> min, <b>'+p.s+'</b> s';
+}
+countdown();setInterval(countdown,1000);
+let ptOn=false;
+$('precise').onclick=()=>{ptOn=!ptOn;$('precise').setAttribute('aria-pressed',ptOn);$('precise').textContent=ptOn?'⏱ Schowaj dokładny licznik':'⏱ Dokładny licznik';$('ptimer').hidden=!ptOn;if(ptOn)ptTick()};
+function ptTick(){
+  if(!ptOn)return;requestAnimationFrame(ptTick);
+  const t=target();
+  if(!t){$('ptD').textContent='🎄 Wesołych Świąt! 🎄';return}
+  const p=parts(t-Date.now()),z=(n,l)=>String(n).padStart(l,'0');
+  $('ptD').innerHTML='<span>'+p.d+'<small>dni</small></span><i>:</i><span>'+z(p.h,2)+'<small>godz.</small></span><i>:</i><span>'+z(p.m,2)+'<small>min</small></span><i>:</i><span>'+z(p.s,2)+'<small>sek</small></span><i>.</i><span class="ms">'+z(p.ms,3)+'<small>ms</small></span>';
+}
+
+/* ===== śnieg w tle: im bliżej świąt, tym gęściej ===== */
+const cv=$('snow'),cx=cv.getContext('2d');let fl=[];
+function snowCount(){const t=target(),days=t?(t-Date.now())/864e5:0,f=Math.max(.2,Math.min(1,1-days/40));return Math.round(Math.min(260,innerWidth/4.5)*f)}
+function size(){cv.width=innerWidth;cv.height=innerHeight;fl=Array.from({length:snowCount()},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.6+0.8,s:Math.random()*0.8+0.3,w:Math.random()*6}))}
+const snowRO=new ResizeObserver(size);snowRO.observe(document.body);
+setInterval(size,30*60e3);
+(function tick(){
+  requestAnimationFrame(tick);if(fireOn||document.hidden)return;
+  cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.8)';
+  for(const f of fl){f.y+=f.s;f.w+=0.01;f.x+=Math.sin(f.w)*0.4;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}
+    cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}
+})();
+
+/* ===== udostępnianie stacji ===== */
+async function shareSt(){
+  if(!cur){toast('Najpierw włącz jakąś stację.');return}
+  let link;try{const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('stacja',cur.key);link=u.toString()}catch(e){link=location.href.split(/[?#]/)[0]+'?stacja='+encodeURIComponent(cur.key)}
+  const touch=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})();
+  if(touch&&navigator.share){try{await navigator.share({title:'Świąteczne Radyjko',text:'Posłuchaj: '+cur.name+' 🎄',url:link});return}catch(e){if(e&&e.name==='AbortError')return}}
+  let ok=false;try{await navigator.clipboard.writeText(link);ok=true}catch(e){}
+  if(!ok){const ta=document.createElement('textarea');ta.value=link;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(e){}ta.remove()}
+  if(ok)toast(location.protocol==='file:'?'Skopiowano! Link otwiera radyjko od razu z tą stacją. Znajomy musi mieć ten sam plik w tym samym miejscu.':'Skopiowano!');
+  else toast('Nie udało się skopiować. Link: '+link);
+}
+$('shareBtn').onclick=shareSt;
+
+/* ===== tryb kominka: prawdziwe nagranie (kominek.mp4 obok pliku) + zapasowy ogień ===== */
+const fc=$('fireCv'),fx=fc.getContext('2d'),fv=$('fireVid');
+let vidOK=null;
+fv.muted=true;fv.volume=0;
+fv.addEventListener('loadeddata',()=>{vidOK=true;applyFireMode()});
+fv.addEventListener('error',()=>{vidOK=false;applyFireMode()});
+fv.addEventListener('volumechange',()=>{if(!fv.muted)fv.muted=true});
+function applyFireMode(){
+  const fire=fireMode==='fire';
+  $('ffb').hidden=!(fire&&vidOK!==true);
+  $('ffHint').hidden=!(fire&&vidOK===false);
+  fv.hidden=!(fire&&vidOK!==false);
+  if(fireOn&&fire&&vidOK!==false){
+    if(!fv.getAttribute('src'))fv.src=fv.dataset.src;
+    const p=fv.play();if(p&&p.catch)p.catch(()=>{});
+  }else{try{fv.pause()}catch(e){}}
+  $('fire').classList.toggle('snowmode',!fire);
+}
+function openFire(){
+  fireOn=true;const el=$('fire');el.hidden=false;document.body.classList.add('noscroll');fireSize();applyFireMode();syncFire();wake();
+  try{const r=(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);if(r&&r.catch)r.catch(()=>{})}catch(e){}
+  cancelAnimationFrame(fireRaf);fireRaf=requestAnimationFrame(fireDraw);
+  const d=new Date();$('fClock').textContent=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  setTimeout(()=>{try{$('fPlay').focus()}catch(e){}},60);
+}
+function closeFire(){
+  if(!fireOn)return;fireOn=false;$('fire').hidden=true;$('fire').classList.remove('idle');document.body.classList.remove('noscroll');cancelAnimationFrame(fireRaf);clearTimeout(idleT);
+  try{fv.pause()}catch(e){}
+  try{if(document.fullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}
+  try{$('fireBtn').focus()}catch(e){}
+}
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)fsIn=true;else if(fsIn){fsIn=false;closeFire()}});
+document.addEventListener('keydown',e=>{if(fireOn&&e.key==='Escape')closeFire()});
+function wake(){const el=$('fire');el.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>{if(fireOn)el.classList.add('idle')},3000)}
+['mousemove','pointerdown','touchstart','keydown'].forEach(ev=>$('fire').addEventListener(ev,wake,{passive:true}));
+function syncFire(){
+  if(!fireOn)return;
+  $('fName').textContent=cur?cur.name:'Wybierz stację';
+  $('fNow').textContent=($('now').textContent||'').replace(/^Teraz gra: /,'🎵 ')||$('status').textContent;
+  $('fPlayIc').innerHTML=(cur&&!audio.paused&&audio.getAttribute('src'))?PAUSE:PLAY;
+  $('fMode').textContent=fireMode==='fire'?'❄ Pokaż śnieg':'🔥 Pokaż ogień';
+}
+setInterval(()=>{if(!fireOn)return;const d=new Date();$('fClock').textContent=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',second:'2-digit'});syncFire()},1000);
+$('fireBtn').onclick=openFire;$('fireX').onclick=closeFire;
+$('fPlay').onclick=()=>{toggle();setTimeout(syncFire,60)};
+$('fMode').onclick=()=>{fireMode=fireMode==='fire'?'snow':'fire';store.set('fireMode',fireMode);applyFireMode();syncFire()};
+function fireSize(){
+  const dpr=Math.min(1.5,window.devicePixelRatio||1);fc.width=innerWidth*dpr;fc.height=innerHeight*dpr;fx.setTransform(dpr,0,0,dpr,0,0);
+  fflakes=Array.from({length:Math.round(Math.min(320,innerWidth/4))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*3+.6,s:Math.random()*.9+.3,w:Math.random()*6}));
+}
+addEventListener('resize',()=>{if(fireOn)fireSize()});
+function fireDraw(t){
+  if(!fireOn)return;fireRaf=requestAnimationFrame(fireDraw);
+  const W=innerWidth,H=innerHeight,u=Math.min(W,H)/100;
+  fx.globalCompositeOperation='source-over';fx.clearRect(0,0,W,H);
+  if(fireMode==='fire'){
+    if(vidOK===true){embers.length=0;return}
+    /* iskry lecące do góry nad zapasowymi płomieniami */
+    if(Math.random()<.6)embers.push({x:W/2+(Math.random()-.5)*Math.min(W*.5,H*.7),y:H*.9,vx:(Math.random()-.5)*u*.12,vy:-(Math.random()*1.1+.5)*u*.32,l:1,r:Math.random()*1.5+.6,ph:Math.random()*6});
+    fx.globalCompositeOperation='lighter';
+    for(let i=embers.length-1;i>=0;i--){const p=embers[i];p.x+=p.vx+Math.sin(t/260+p.ph)*u*.06;p.y+=p.vy;p.l-=.0055;
+      if(p.l<=0||p.y<-10){embers.splice(i,1);continue}
+      fx.fillStyle='hsla('+(22+28*p.l)+',100%,'+(55+25*p.l)+'%,'+Math.min(1,p.l*1.3).toFixed(2)+')';
+      fx.beginPath();fx.arc(p.x,p.y,p.r*(.6+.4*p.l)*Math.max(1,u/6),0,7);fx.fill()}
+    if(embers.length>260)embers.splice(0,embers.length-260);
+  }else{
+    const g=fx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#06122a');g.addColorStop(1,'#1d3d5e');fx.fillStyle=g;fx.fillRect(0,0,W,H);
+    fx.fillStyle='rgba(255,250,230,.92)';fx.beginPath();fx.arc(W*.84,H*.16,u*6,0,7);fx.fill();
+    fx.fillStyle='#e9f3ff';fx.beginPath();fx.moveTo(0,H);fx.lineTo(0,H*.84);fx.quadraticCurveTo(W*.3,H*.74,W*.6,H*.86);fx.quadraticCurveTo(W*.82,H*.92,W,H*.82);fx.lineTo(W,H);fx.fill();
+    fx.fillStyle='#fff';for(const f of fflakes){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.5;if(f.y>H){f.y=-5;f.x=Math.random()*W}fx.beginPath();fx.arc(f.x,f.y,f.r,0,7);fx.fill()}
+  }
+}
+
+/* ===== start: choinka, kalendarz, link ?stacja= ===== */
+buildTree();renderAdvent();requestAnimationFrame(treeTick);
+
+/* wykrywanie podglądu, w którym nie ma dźwięku */
+try{if(window.top!==window||!/^(file|https?):$/.test(location.protocol))$('warn').hidden=false}catch(e){$('warn').hidden=false}
+
+onFilters();setView(view);
+const loadedP=load();loadBig();
+(async function fromLink(){
+  let k=null;try{k=new URLSearchParams(location.search).get('stacja')}catch(e){}
+  if(!k)return;
+  let s=findStation(k);
+  if(!s&&/^rmf:\d+$/.test(k))s=await rmfStation(+k.slice(4));
+  if(!s){await loadedP.catch(()=>{});s=findStation(k)}
+  if(!s){toast('Nie znalazłem stacji z linku.');return}
+  play(s);toast('🎄 Stacja z linku: '+s.name);
+})();
+}
+</script>
+</body>
+</html>
